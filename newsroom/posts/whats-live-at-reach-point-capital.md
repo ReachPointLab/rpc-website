@@ -2,7 +2,7 @@
 title: What's live at Reach Point Capital
 date: 2026-12-01
 category: Company
-summary: A plain list of what Reach Point Capital's two divisions have shipped: three free health apps for iPhone from Reach Point Lab, and the Meridian and tranche_ research tools from Reach Point Research.
+summary: The Reach Point Capital newsroom is now open: company news, research notes and product updates. To start, here is what is already live across our two divisions.
 ---
 
 Reach Point Capital is a holding company that builds at the intersection of alternative investment research and applied technology. This is the first post in our newsroom, and it is simply a list of what is live today.
