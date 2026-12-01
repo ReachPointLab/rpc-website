@@ -215,7 +215,7 @@
       ctx.lineCap = 'round';
       const breathe = (i) => (still ? 0 : Math.sin(t * 0.0004 + i * 1.7) * 5);
       RINGS.forEach((ring, i) => {
-        const r = R * ring.k + breathe(i);
+        const r = Math.max(0, R * ring.k + breathe(i)); // never negative: arc() throws on a zero-size viewport
         const end = a0 + (a1 - a0) * clamp(intro * (1.12 - i * 0.06), 0, 1);
         const grad = ctx.createLinearGradient(cx - r, cy, cx, cy - r);
         grad.addColorStop(0, `rgba(${rgb},0)`);
@@ -235,7 +235,7 @@
           const p = ((t + c.offset) % c.period) / c.period;
           if (p > 0.55) return;
           const u = easeInOut(p / 0.55);
-          const r = R * RINGS[c.ring].k + breathe(c.ring);
+          const r = Math.max(0, R * RINGS[c.ring].k + breathe(c.ring));
           const fade = Math.sin(Math.PI * u);
           const span = (a1 - a0) * 0.1;
           const head = a0 + (a1 - a0) * u;
