@@ -2,7 +2,7 @@
 title: Privacy Notice
 link: Privacy
 order: 1
-updated: November 13, 2026
+updated: December 1, 2026
 summary: What reachpointcapital.com and tranche_ collect about visitors, why, and who handles it.
 ---
 
@@ -84,6 +84,7 @@ tranche_ saves a few things in your browser's local storage so the page remember
 - **Tailscale** carries the requests from Vercel to the computer that runs tranche_, and keeps its own records under its own policy.
 - **Google** handles the sign-in itself. When you choose to sign in, your browser goes to Google's sign-in page, and Google tells us your account id, email address and name. Google handles your information under [Google's privacy policy](https://policies.google.com/privacy). We do not send Google anything about which companies you look at.
 - **The tranche_ server** is a computer operated by us.
+- **Apple (iCloud Drive)** stores a private backup copy of our tranche_ database, as described under "How long we keep it" below.
 
 ## Who else we share information with
 
@@ -98,6 +99,7 @@ We process the information we hold in the United States. Our service providers r
 - **tranche_ request log.** Log lines are deleted automatically after 30 days.
 - **tranche_ job records.** The note of who asked (your IP address, or a random internal account number) stays with the job record, and we do not currently delete job records automatically.
 - **Your account, requests and lists.** We keep them until you delete your account.
+- **Backups.** Backup copies of our tranche_ database, which include account details if you have an account, are kept on our own computer and in a private cloud storage folder (Apple iCloud Drive). Backups are replaced as new ones are made: the copies on our computer are deleted after 14 days and the cloud folder keeps only the newest few, so an account you delete can remain in a backup for up to about two weeks.
 - **Your sessions.** A session ends 30 days after you last use it, and sooner if you sign out or delete your account.
 - **Email correspondence.** We keep it as long as needed to deal with your message.
 - **Website analytics and hosting logs.** These are held by Vercel and kept for as long as Vercel's own retention rules say. See [Vercel's privacy policy](https://vercel.com/legal/privacy-policy).
