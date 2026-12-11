@@ -2,7 +2,7 @@
 title: Privacy Notice
 link: Privacy
 order: 1
-updated: December 1, 2026
+updated: December 11, 2026
 summary: What reachpointcapital.com and tranche_ collect about visitors, why, and who handles it.
 ---
 
@@ -37,7 +37,7 @@ tranche_ is a tool that shows the capital structure of public companies (their d
 
 **What the tranche_ server records**
 
-For every request to tranche_'s data service, and for every request that fails, the server writes one line to a log file containing:
+For every request to tranche_'s data service, and for every request that fails, the part of tranche_ that answers it (a Vercel function, or our own computer for the few requests that need it) writes one line to a log containing:
 
 - the time of the request,
 - your IP address,
@@ -80,30 +80,31 @@ tranche_ saves a few things in your browser's local storage so the page remember
 
 **Who handles tranche_ requests**
 
-- **Vercel Inc.** hosts reachpointcapital.com and receives every request to reachpointcapital.com/tranche/. It passes those requests on to the tranche_ server and may keep its own logs.
-- **Tailscale** carries the requests from Vercel to the computer that runs tranche_, and keeps its own records under its own policy.
+- **Vercel Inc.** hosts reachpointcapital.com and receives every request to reachpointcapital.com/tranche/. It runs the public side of tranche_ as a Vercel function, which answers the request itself, and it keeps its own logs, including the log line described above.
+- **Turso** (a hosted database service, run from Amazon Web Services in Virginia, United States) stores the tranche_ database: the saved company results, the queue of requests, and, if you have an account, your account details, sessions, request history and saved lists, as described above. Turso keeps its own backups under its own policy.
+- **Tailscale** carries the few requests that need our own computer (such as bond prices and a check that our extraction engine is running) from Vercel to that computer, and keeps its own records under its own policy.
+- **Our own computer** extracts new companies from SEC filings and answers those few requests. It reads the queue and writes results to the Turso database, and it also keeps its own request log for requests that reach it.
 - **Google** handles the sign-in itself. When you choose to sign in, your browser goes to Google's sign-in page, and Google tells us your account id, email address and name. Google handles your information under [Google's privacy policy](https://policies.google.com/privacy). We do not send Google anything about which companies you look at.
-- **The tranche_ server** is a computer operated by us.
 - **Apple (iCloud Drive)** stores a private backup copy of our tranche_ database, as described under "How long we keep it" below.
 
 ## Who else we share information with
 
-Service providers that host and operate the sites: Vercel Inc. (hosting and analytics), Tailscale (the connection that carries tranche_ requests) and Google (fonts, and the sign-in if you use it). We may also share information where the law requires it or to protect our rights. We do not sell it.
+Service providers that host and operate the sites: Vercel Inc. (hosting, the public side of tranche_ and analytics), Turso (the tranche_ database), Tailscale (the connection to our own computer) and Google (fonts, and the sign-in if you use it). We may also share information where the law requires it or to protect our rights. We do not sell it.
 
 ## Where it is processed
 
-We process the information we hold in the United States. Our service providers run their own networks and may handle requests in other places too.
+We process the information we hold in the United States, including the tranche_ database, which Turso hosts in Virginia. Our service providers run their own networks and may handle requests in other places too.
 
 ## How long we keep it
 
-- **tranche_ request log.** Log lines are deleted automatically after 30 days.
+- **tranche_ request log.** The log lines written by the Vercel function are kept by Vercel for as long as Vercel's own retention rules say. Log lines on our own computer are deleted automatically after 30 days.
 - **tranche_ job records.** The note of who asked (your IP address, or a random internal account number) stays with the job record, and we do not currently delete job records automatically.
 - **Your account, requests and lists.** We keep them until you delete your account.
-- **Backups.** Backup copies of our tranche_ database, which include account details if you have an account, are kept on our own computer and in a private cloud storage folder (Apple iCloud Drive). Backups are replaced as new ones are made: the copies on our computer are deleted after 14 days and the cloud folder keeps only the newest few, so an account you delete can remain in a backup for up to about two weeks.
+- **Backups.** Backup copies of our tranche_ database, which include account details if you have an account, are kept on our own computer and in a private cloud storage folder (Apple iCloud Drive), and Turso keeps its own backups of the live database under its own policy. Backups are replaced as new ones are made: the copies on our computer are deleted after 14 days and the cloud folder keeps only the newest few, so an account you delete can remain in a backup for up to about two weeks.
 - **Your sessions.** A session ends 30 days after you last use it, and sooner if you sign out or delete your account.
 - **Email correspondence.** We keep it as long as needed to deal with your message.
 - **Website analytics and hosting logs.** These are held by Vercel and kept for as long as Vercel's own retention rules say. See [Vercel's privacy policy](https://vercel.com/legal/privacy-policy).
-- **Other providers.** Tailscale and Google keep their own records under their own policies: [Tailscale's privacy policy](https://tailscale.com/privacy-policy) and [Google's privacy policy](https://policies.google.com/privacy).
+- **Other providers.** Turso, Tailscale and Google keep their own records under their own policies: [Turso's privacy policy](https://turso.tech/privacy-policy), [Tailscale's privacy policy](https://tailscale.com/privacy-policy) and [Google's privacy policy](https://policies.google.com/privacy).
 
 ## Your choices and rights
 
@@ -113,7 +114,7 @@ If you have a tranche_ account, you can do these yourself in tranche_:
 - **Download your data.** You can download everything we hold about your account as one file (JSON): your account details, your sessions (without their ids), the companies you asked for and your saved lists.
 - **Delete your account.** This removes your account, your sessions, your request history and your saved lists straight away. The saved company results stay, because they are public SEC data and are not tied to you.
 
-For anything else, you can ask us what we hold about you, ask us to correct it, or ask us to delete it, by emailing [info@reachpointcapital.com](mailto:info@reachpointcapital.com). We will answer within 30 days. The tranche_ log has no names or accounts, so to find your lines we will need the IP address you used and roughly when you visited, and we may not be able to identify lines that are not yours. Information held by Vercel, Tailscale or Google is handled by them under their own policies.
+For anything else, you can ask us what we hold about you, ask us to correct it, or ask us to delete it, by emailing [info@reachpointcapital.com](mailto:info@reachpointcapital.com). We will answer within 30 days. The tranche_ log has no names or accounts, so to find your lines we will need the IP address you used and roughly when you visited, and we may not be able to identify lines that are not yours. Information held by Vercel, Turso, Tailscale or Google is handled by them under their own policies.
 
 ## Children
 
