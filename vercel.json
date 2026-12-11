@@ -8,11 +8,11 @@
   "rewrites": [
     {
       "source": "/tranche/",
-      "destination": "https://the-quant-cube.tail85e6f7.ts.net:8443/"
+      "destination": "https://tranche-web.vercel.app/"
     },
     {
       "source": "/tranche/:path*",
-      "destination": "https://the-quant-cube.tail85e6f7.ts.net:8443/:path*"
+      "destination": "https://tranche-web.vercel.app/:path*"
     }
   ],
   "headers": [
