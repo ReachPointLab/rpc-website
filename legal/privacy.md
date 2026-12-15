@@ -3,20 +3,20 @@ title: Privacy Notice
 link: Privacy
 order: 1
 updated: December 12, 2026
-summary: What reachpointcapital.com and tranche_ collect about visitors, why, and who handles it.
+summary: What reachpointcapital.com and Tranche_ collect about visitors, why, and who handles it.
 ---
 
-This notice explains what information Reach Point Capital LLC ("Reach Point Capital", "we"), of Westport, Connecticut, collects when you visit reachpointcapital.com, including the newsroom and the tranche_ tool at reachpointcapital.com/tranche/, how we use it, and who else handles it. It is written in plain English on purpose, for visitors in the United States. It also covers the Reach Point account that you can use on Meridian (meridian.reachpointcapital.com) as well as tranche_, but not anything else Meridian does. It does not cover other sites we link to, including Reach Point Lab; check what each of those says.
+This notice explains what information Reach Point Capital LLC ("Reach Point Capital", "we"), of Westport, Connecticut, collects when you visit reachpointcapital.com, including the newsroom and the Tranche_ tool at reachpointcapital.com/tranche/, how we use it, and who else handles it. It is written in plain English on purpose, for visitors in the United States. It also covers the Reach Point account that you can use on Meridian (meridian.reachpointcapital.com) as well as Tranche_, but not anything else Meridian does. It does not cover other sites we link to, including Reach Point Lab; check what each of those says.
 
 ## The short version
 
-- **Using tranche_ without an account changes nothing.** You do not need to sign in to use any part of tranche_. If you do not sign in, we create no account for you and tranche_ sets no cookie.
-- **Signing in is optional, and only with Google.** One Reach Point account works on both tranche_ and Meridian. If you sign in, we keep your Google account id, your email address and your name, plus a few things about your use of tranche_ while you are signed in (listed under "Accounts" below), and tranche_ sets a cookie to keep you signed in.
-- **You are in control of your account.** You can sign out, download everything we hold about your account, and delete it, all in tranche_.
+- **Using Tranche_ without an account changes nothing.** You do not need to sign in to use any part of Tranche_. If you do not sign in, we create no account for you and Tranche_ sets no cookie.
+- **Signing in is optional, and only with Google.** One Reach Point account works on both Tranche_ and Meridian. If you sign in, we keep your Google account id, your email address and your name, plus a few things about your use of Tranche_ while you are signed in (listed under "Accounts" below), and Tranche_ sets a cookie to keep you signed in.
+- **You are in control of your account.** You can sign out, download everything we hold about your account, and delete it, all in Tranche_.
 - Our servers and our hosting providers keep ordinary request records, including your IP address.
 - We do not run advertising trackers and we do not sell personal information.
 
-## The website (everything except tranche_)
+## The website (everything except Tranche_)
 
 **What we collect**
 
@@ -31,13 +31,13 @@ This notice explains what information Reach Point Capital LLC ("Reach Point Capi
 - To reply to messages you send us.
 - To meet legal obligations and to protect our rights.
 
-## tranche_
+## Tranche_
 
-tranche_ is a tool that shows the capital structure of public companies (their debt, equity and other claims) extracted from filings with the U.S. Securities and Exchange Commission. You can use all of it without signing in and without giving us any personal information. This section covers both ways of using it: without an account, and signed in.
+Tranche_ is a tool that shows the capital structure of public companies (their debt, equity and other claims) extracted from filings with the U.S. Securities and Exchange Commission. You can use all of it without signing in and without giving us any personal information. This section covers both ways of using it: without an account, and signed in.
 
-**What the tranche_ server records**
+**What the Tranche_ server records**
 
-For every request to tranche_'s data service, and for every request that fails, the part of tranche_ that answers it (a Vercel function, or our own computer for the few requests that need it) writes one line to a log containing:
+For every request to Tranche_'s data service, and for every request that fails, the part of Tranche_ that answers it (a Vercel function, or our own computer for the few requests that need it) writes one line to a log containing:
 
 - the time of the request,
 - your IP address,
@@ -50,13 +50,13 @@ This is the same whether or not you are signed in. The log does not contain quer
 
 **How we use it**
 
-We use the log to keep the service running and to investigate faults and abuse. We also use your IP address for rate limits: it lets us count requests per visitor, so that one visitor cannot overload the service, and a visitor who sends too many requests is slowed down. Separately, visitors can ask tranche_ to process a new company, up to a daily limit that is shared by all visitors; requests over the limit wait for the next day. That daily limit does not depend on who you are.
+We use the log to keep the service running and to investigate faults and abuse. We also use your IP address for rate limits: it lets us count requests per visitor, so that one visitor cannot overload the service, and a visitor who sends too many requests is slowed down. Separately, visitors can ask Tranche_ to process a new company, up to a daily limit that is shared by all visitors; requests over the limit wait for the next day. That daily limit does not depend on who you are.
 
-When you ask tranche_ to process a new company, the job record in our queue also notes who asked: your IP address if you are not signed in, or a random internal account number if you are. We do not currently delete job records automatically.
+When you ask Tranche_ to process a new company, the job record in our queue also notes who asked: your IP address if you are not signed in, or a random internal account number if you are. We do not currently delete job records automatically.
 
 **Accounts (optional sign-in with Google)**
 
-You can sign in with your Google account. We use Google's standard sign-in (OpenID Connect) and ask Google only for your account id, your email address and your name. Signing in unlocks nothing: everything in tranche_ works the same without it. An account gives you a place to keep your lists, a record of the companies you have asked for, and a slightly earlier place in the queue than visitors who are not signed in (the daily limit stays shared).
+You can sign in with your Google account. We use Google's standard sign-in (OpenID Connect) and ask Google only for your account id, your email address and your name. Signing in unlocks nothing: everything in Tranche_ works the same without it. An account gives you a place to keep your lists, a record of the companies you have asked for, and a slightly earlier place in the queue than visitors who are not signed in (the daily limit stays shared).
 
 If you sign in, we store:
 
@@ -66,42 +66,42 @@ If you sign in, we store:
 - **Your saved lists:** your watchlist and named lists of companies, up to 32 KB.
 - **Your Meridian data (only if you use Meridian while signed in):** your Meridian watchlist (up to 200 tickers) and the notes you write on tickers (up to 20 KB each, up to 500 notes). They are kept in the same database as the rest of your account and are included in the download and the deletion described above. Deleting your account on either site deletes it on both.
 
-We use this to keep you signed in, to show you your own lists and requests, and to count your requests against your account rather than your IP address, so that signing in on a second device does not give you a second allowance. We do not use it for advertising or analytics, and we do not sell it. The job record for a company you asked for carries only the random internal account number; once you delete your account, that number no longer points to anyone. The capital structures tranche_ saves are public SEC data and are not part of your account.
+We use this to keep you signed in, to show you your own lists and requests, and to count your requests against your account rather than your IP address, so that signing in on a second device does not give you a second allowance. We do not use it for advertising or analytics, and we do not sell it. The job record for a company you asked for carries only the random internal account number; once you delete your account, that number no longer points to anyone. The capital structures Tranche_ saves are public SEC data and are not part of your account.
 
 **Cookies**
 
-- **Without an account, tranche_ sets no cookies.**
-- **While you sign in,** tranche_ sets a short-lived cookie called `tranche_signin`. It holds random values that let us check the sign-in came back to the same browser, and it lasts 10 minutes.
-- **After you sign in,** we set a cookie called `__Secure-rpc_session`. It holds a random session id, is sent to reachpointcapital.com and its sub-sites (tranche_ and Meridian), which is how one sign-in works on both, is marked HttpOnly (page scripts cannot read it), Secure (sent over https only) and SameSite=Lax, and lasts up to 30 days. It replaces an older cookie called `tranche_session`, which is removed the next time you sign in or out. Both are removed when you sign out or delete your account.
-- These cookies exist only to sign you in. tranche_ sets no tracking or advertising cookies.
+- **Without an account, Tranche_ sets no cookies.**
+- **While you sign in,** Tranche_ sets a short-lived cookie called `tranche_signin`. It holds random values that let us check the sign-in came back to the same browser, and it lasts 10 minutes.
+- **After you sign in,** we set a cookie called `__Secure-rpc_session`. It holds a random session id, is sent to reachpointcapital.com and its sub-sites (Tranche_ and Meridian), which is how one sign-in works on both, is marked HttpOnly (page scripts cannot read it), Secure (sent over https only) and SameSite=Lax, and lasts up to 30 days. It replaces an older cookie called `tranche_session`, which is removed the next time you sign in or out. Both are removed when you sign out or delete your account.
+- These cookies exist only to sign you in. Tranche_ sets no tracking or advertising cookies.
 
 **Your browser**
 
-tranche_ saves a few things in your browser's local storage so the page remembers them next time: your watchlist and saved company lists, the company you last looked at, chart and comparison choices, edits you make to a company's peer list, your screen layout and your paper-size choice for printing. This stays on your device and is not sent to us, unless you are signed in and choose to keep your lists in your account, in which case your lists are also stored there as described above. You can clear local storage at any time in your browser's settings, and tranche_ still works without it. tranche_ pages do not load advertising, analytics or other third-party scripts, and they carry their own fonts. Requests to reachpointcapital.com/tranche/ still pass through Vercel, which keeps its own records as described below.
+Tranche_ saves a few things in your browser's local storage so the page remembers them next time: your watchlist and saved company lists, the company you last looked at, chart and comparison choices, edits you make to a company's peer list, your screen layout and your paper-size choice for printing. This stays on your device and is not sent to us, unless you are signed in and choose to keep your lists in your account, in which case your lists are also stored there as described above. You can clear local storage at any time in your browser's settings, and Tranche_ still works without it. Tranche_ pages do not load advertising, analytics or other third-party scripts, and they carry their own fonts. Requests to reachpointcapital.com/tranche/ still pass through Vercel, which keeps its own records as described below.
 
-**Who handles tranche_ requests**
+**Who handles Tranche_ requests**
 
-- **Vercel Inc.** hosts reachpointcapital.com and receives every request to reachpointcapital.com/tranche/. It runs the public side of tranche_ as a Vercel function, which answers the request itself, and it keeps its own logs, including the log line described above.
-- **Turso** (a hosted database service, run from Amazon Web Services in Virginia, United States) stores the tranche_ database: the saved company results, the queue of requests, and, if you have an account, your account details, sessions, request history and saved lists, as described above. Turso keeps its own backups under its own policy.
+- **Vercel Inc.** hosts reachpointcapital.com and receives every request to reachpointcapital.com/tranche/. It runs the public side of Tranche_ as a Vercel function, which answers the request itself, and it keeps its own logs, including the log line described above.
+- **Turso** (a hosted database service, run from Amazon Web Services in Virginia, United States) stores the Tranche_ database: the saved company results, the queue of requests, and, if you have an account, your account details, sessions, request history and saved lists, as described above. Turso keeps its own backups under its own policy.
 - **Tailscale** carries the few requests that need our own computer (such as bond prices and a check that our extraction engine is running) from Vercel to that computer, and keeps its own records under its own policy.
 - **Our own computer** extracts new companies from SEC filings and answers those few requests. It reads the queue and writes results to the Turso database, and it also keeps its own request log for requests that reach it.
 - **Google** handles the sign-in itself. When you choose to sign in, your browser goes to Google's sign-in page, and Google tells us your account id, email address and name. Google handles your information under [Google's privacy policy](https://policies.google.com/privacy). We do not send Google anything about which companies you look at.
-- **Apple (iCloud Drive)** stores a private backup copy of our tranche_ database, as described under "How long we keep it" below.
+- **Apple (iCloud Drive)** stores a private backup copy of our Tranche_ database, as described under "How long we keep it" below.
 
 ## Who else we share information with
 
-Service providers that host and operate the sites: Vercel Inc. (hosting, the public side of tranche_ and analytics), Turso (the tranche_ database), Tailscale (the connection to our own computer) and Google (fonts, and the sign-in if you use it). We may also share information where the law requires it or to protect our rights. We do not sell it.
+Service providers that host and operate the sites: Vercel Inc. (hosting, the public side of Tranche_ and analytics), Turso (the Tranche_ database), Tailscale (the connection to our own computer) and Google (fonts, and the sign-in if you use it). We may also share information where the law requires it or to protect our rights. We do not sell it.
 
 ## Where it is processed
 
-We process the information we hold in the United States, including the tranche_ database, which Turso hosts in Virginia. Our service providers run their own networks and may handle requests in other places too.
+We process the information we hold in the United States, including the Tranche_ database, which Turso hosts in Virginia. Our service providers run their own networks and may handle requests in other places too.
 
 ## How long we keep it
 
-- **tranche_ request log.** The log lines written by the Vercel function are kept by Vercel for as long as Vercel's own retention rules say. Log lines on our own computer are deleted automatically after 30 days.
-- **tranche_ job records.** The note of who asked (your IP address, or a random internal account number) stays with the job record, and we do not currently delete job records automatically.
+- **Tranche_ request log.** The log lines written by the Vercel function are kept by Vercel for as long as Vercel's own retention rules say. Log lines on our own computer are deleted automatically after 30 days.
+- **Tranche_ job records.** The note of who asked (your IP address, or a random internal account number) stays with the job record, and we do not currently delete job records automatically.
 - **Your account, requests and lists.** We keep them until you delete your account.
-- **Backups.** Backup copies of our tranche_ database, which include account details if you have an account, are kept on our own computer and in a private cloud storage folder (Apple iCloud Drive), and Turso keeps its own backups of the live database under its own policy. Backups are replaced as new ones are made: the copies on our computer are deleted after 14 days and the cloud folder keeps only the newest few, so an account you delete can remain in a backup for up to about two weeks.
+- **Backups.** Backup copies of our Tranche_ database, which include account details if you have an account, are kept on our own computer and in a private cloud storage folder (Apple iCloud Drive), and Turso keeps its own backups of the live database under its own policy. Backups are replaced as new ones are made: the copies on our computer are deleted after 14 days and the cloud folder keeps only the newest few, so an account you delete can remain in a backup for up to about two weeks.
 - **Your sessions.** A session ends 30 days after you last use it, and sooner if you sign out or delete your account.
 - **Email correspondence.** We keep it as long as needed to deal with your message.
 - **Website analytics and hosting logs.** These are held by Vercel and kept for as long as Vercel's own retention rules say. See [Vercel's privacy policy](https://vercel.com/legal/privacy-policy).
@@ -109,13 +109,13 @@ We process the information we hold in the United States, including the tranche_ 
 
 ## Your choices and rights
 
-If you have a tranche_ account, you can do these yourself in tranche_:
+If you have a Tranche_ account, you can do these yourself in Tranche_:
 
 - **Sign out.** This ends the session on that browser.
 - **Download your data.** You can download everything we hold about your account as one file (JSON): your account details, your sessions (without their ids), the companies you asked for and your saved lists.
 - **Delete your account.** This removes your account, your sessions, your request history and your saved lists straight away. The saved company results stay, because they are public SEC data and are not tied to you.
 
-For anything else, you can ask us what we hold about you, ask us to correct it, or ask us to delete it, by emailing [info@reachpointcapital.com](mailto:info@reachpointcapital.com). We will answer within 30 days. The tranche_ log has no names or accounts, so to find your lines we will need the IP address you used and roughly when you visited, and we may not be able to identify lines that are not yours. Information held by Vercel, Turso, Tailscale or Google is handled by them under their own policies.
+For anything else, you can ask us what we hold about you, ask us to correct it, or ask us to delete it, by emailing [info@reachpointcapital.com](mailto:info@reachpointcapital.com). We will answer within 30 days. The Tranche_ log has no names or accounts, so to find your lines we will need the IP address you used and roughly when you visited, and we may not be able to identify lines that are not yours. Information held by Vercel, Turso, Tailscale or Google is handled by them under their own policies.
 
 ## Children
 

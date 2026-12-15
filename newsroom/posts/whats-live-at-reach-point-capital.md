@@ -12,7 +12,7 @@ Reach Point Capital is a holding company that builds at the intersection of alte
 Reach Point Research builds research tools.
 
 - **[Meridian](https://meridian.reachpointcapital.com)** is a free market research terminal. It pairs a live market dashboard with valuation models (DCF, LBO, three-statement and scenario analysis) and stock research, with no subscription required.
-- **[tranche_](/tranche/)** is in beta. It reads a company's credit capital structure from its SEC filings and checks the figures against the balance sheet. The structures are extracted by an AI model and can be incomplete or wrong, so the results are for information only and are not investment advice. See the [disclaimer](/disclaimer/) and the [privacy notice](/privacy/).
+- **[Tranche_](/tranche/)** is in beta. It reads a company's credit capital structure from its SEC filings and checks the figures against the balance sheet. The structures are extracted by an AI model and can be incomplete or wrong, so the results are for information only and are not investment advice. See the [disclaimer](/disclaimer/) and the [privacy notice](/privacy/).
 
 ## Reach Point Lab
 
