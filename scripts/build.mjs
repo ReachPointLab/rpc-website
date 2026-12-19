@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Builds the site into dist/.
-//   1. copies the hand-written pages and assets
-//   2. generates the newsroom (index, one page per post, RSS, posts.json) from newsroom/posts/*.md
-//   3. writes sitemap.xml
-// Zero dependencies. Flags: --samples (include `sample: true` posts), --drafts (include `draft: true` posts).
+//   1. copies the hand-written assets (icons, images, scripts, styles)
+//   2. builds every page in pages/*.html (front matter + <main>) inside the shared header, footer and head
+//   3. generates the newsroom (index, one page per post, RSS, posts.json) from newsroom/posts/*.md
+//   4. generates the legal pages from legal/*.md, the 404 page and sitemap.xml
+// Zero dependencies. Flags: --samples (include `sample: true` posts), --drafts (include `draft: true` posts and legal pages).
 // Production builds use neither flag, so placeholder and draft posts never ship.
 
 import { promises as fs } from 'node:fs';
@@ -21,12 +22,16 @@ const SKIP_AT_ROOT = new Set([
   'scripts', 'newsroom', 'legal', 'pages', 'package.json', 'package-lock.json', 'vercel.json', 'README.md',
   'index.backup.2026-03-08.html',
 ]);
+// Folders the site already uses, which a legal page may not take over.
+const RESERVED = ['assets', 'newsroom', 'dist', 'pages', 'research', 'lab', 'thesis', 'about', 'contact', 'tranche'];
 
 // ── small helpers ──────────────────────────────────────────────────────────
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmtDate = (iso) => new Date(`${iso}T00:00:00Z`)
   .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const fmtLong = (iso) => new Date(`${iso}T00:00:00Z`)
+  .toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const rfc822 = (iso) => new Date(`${iso}T12:00:00Z`).toUTCString();
 
 // ── markdown (headings, paragraphs, lists, quotes, code, links, bold/italic) ─
@@ -89,8 +94,8 @@ function renderMarkdown(src) {
   return out.join('\n');
 }
 
-// ── posts ──────────────────────────────────────────────────────────────────
-// The `---` block at the top of a markdown file: simple "key: value" lines, then the body.
+// ── front matter, posts and pages ──────────────────────────────────────────
+// The `---` block at the top of a markdown or page file: simple "key: value" lines, then the body.
 function frontMatter(file, raw) {
   const m = raw.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!m) throw new Error(`${file}: missing the --- front matter block at the top`);
@@ -146,39 +151,82 @@ async function loadPosts({ samples, drafts }) {
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
-// ── page shell (header/footer/head come from index.html so they live in one place) ──
-function extractParts(home) {
-  const grab = (re, name) => {
-    const m = home.match(re);
-    if (!m) throw new Error(`index.html is missing its ${name} block`);
-    return m[0];
-  };
-  return {
-    sharedHead: grab(/<!-- shared:start -->[\s\S]*?<!-- shared:end -->/, 'shared <head>'),
-    bg: grab(/<!-- bg:start -->[\s\S]*?<!-- bg:end -->/, 'background'),
-    header: grab(/<header id="site-header">[\s\S]*?<\/header>/, 'header'),
-    footer: grab(/<footer id="about">[\s\S]*?<\/footer>/, 'footer'),
-  };
+// pages/_defs.html (icon symbols), _header.html and _footer.html are shared by every page; the other files in pages/ are the pages.
+async function loadParts() {
+  const read = async (f) => (await fs.readFile(path.join(ROOT, 'pages', f), 'utf8')).trim();
+  const [defs, header, footer] = await Promise.all([read('_defs.html'), read('_header.html'), read('_footer.html')]);
+  return { defs, header, footer };
 }
 
-// `nav` is the header link to mark as the current page (null for pages that are not in the nav).
+async function loadPages() {
+  const dir = path.join(ROOT, 'pages');
+  const files = (await fs.readdir(dir)).filter((f) => f.endsWith('.html') && !f.startsWith('_')).sort();
+  const pages = [];
+  for (const f of files) {
+    const { meta, body } = frontMatter(`pages/${f}`, await fs.readFile(path.join(dir, f), 'utf8'));
+    for (const key of ['path', 'title', 'description']) {
+      if (!meta[key]) throw new Error(`pages/${f}: "${key}" is required in the front matter`);
+    }
+    if (!/^\/([a-z0-9-]+\/)*$/.test(meta.path)) throw new Error(`pages/${f}: "path" must look like /research/ or /`);
+    pages.push({ file: f, meta, body });
+  }
+  return pages;
+}
+
+// ── page shell ─────────────────────────────────────────────────────────────
+const HEAD_LINKS = `  <meta name="theme-color" content="#07111F" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Reach Point Capital Newsroom" href="/newsroom/feed.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;1,400&family=Epilogue:wght@300;400;500;600&family=Syne:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />`;
+
+const ORGANIZATION_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Reach Point Capital',
+  legalName: 'Reach Point Capital LLC',
+  url: `${SITE}/`,
+  logo: `${SITE}/logo-stacked.png`,
+  email: 'info@reachpointcapital.com',
+  foundingDate: '2025',
+  description: 'A holding company building at the intersection of alternative investment research and applied technology.',
+  address: { '@type': 'PostalAddress', addressLocality: 'Westport', addressRegion: 'CT', addressCountry: 'US' },
+};
+const ldScript = (data) => `  <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`;
+
+// `nav` names the header link(s) to mark as the current page, comma separated (empty for pages that are not in the nav).
+function markNav(header, nav) {
+  let out = header;
+  for (const key of String(nav || '').split(',').map((s) => s.trim()).filter(Boolean)) {
+    out = out.replaceAll(`data-nav="${key}"`, `data-nav="${key}" aria-current="page"`);
+  }
+  return out;
+}
+
+// `body` is the page's own <main>. The home page places the header inside its mountain scene with a {{header}} marker.
 // `canonical` is left out for pages that should not name a canonical address, such as the 404 page.
-// `scripts` lists extra page-specific scripts to load after the shared one (for example the research page's model).
-function shell(parts, { title, description, canonical, ogType = 'website', noindex = false, nav = 'newsroom', jsonLd = '', scripts = [], body }) {
-  const header = nav ? parts.header.replaceAll(`data-nav="${nav}"`, `data-nav="${nav}" aria-current="page"`) : parts.header;
+// `scripts` lists page-specific scripts to load after the shared one (for example the research page's model).
+function shell(parts, { title, description, canonical, ogType = 'website', noindex = false, nav = '', bodyClass = '', jsonLd = '', scripts = [], body }) {
+  const header = markNav(parts.header, nav);
+  const placed = body.includes('{{header}}') ? body.replace('{{header}}', () => header) : `${header}\n${body}`;
   return `<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
-${noindex ? '  <meta name="robots" content="noindex" />\n' : ''}${canonical ? `  <link rel="canonical" href="${canonical}" />` : ''}
-  <meta property="og:site_name" content="Reach Point Capital" />
+${noindex ? '  <meta name="robots" content="noindex" />\n' : ''}${canonical ? `  <link rel="canonical" href="${canonical}" />\n` : ''}  <meta property="og:site_name" content="Reach Point Capital" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
-${canonical ? `  <meta property="og:url" content="${canonical}" />` : ''}
-  <meta property="og:type" content="${ogType}" />
+${canonical ? `  <meta property="og:url" content="${canonical}" />\n` : ''}  <meta property="og:type" content="${ogType}" />
   <meta property="og:image" content="${OG_IMAGE}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -188,18 +236,15 @@ ${canonical ? `  <meta property="og:url" content="${canonical}" />` : ''}
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${OG_IMAGE}" />
   <meta name="twitter:image:alt" content="Reach Point Capital — Capital. Research. Technology." />
-  ${parts.sharedHead}
+${HEAD_LINKS}
 ${jsonLd}</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  ${parts.bg}
-  ${header}
-  <main id="main">
-${body}
-  </main>
-  ${parts.footer}
-  <script src="/assets/site.js" defer></script>
-${scripts.map((src) => `  <script src="${src}" defer></script>\n`).join('')}  <script defer src="/_vercel/insights/script.js"></script>
+<body${bodyClass ? ` class="${bodyClass}"` : ''}>
+<a class="skip-link" href="#main">Skip to content</a>
+${parts.defs}
+${placed}
+${parts.footer}
+<script src="/assets/site.js" defer></script>
+${scripts.map((src) => `<script src="${src}" defer></script>\n`).join('')}<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
 `;
@@ -207,77 +252,54 @@ ${scripts.map((src) => `  <script src="${src}" defer></script>\n`).join('')}  <s
 
 // ── newsroom templates ─────────────────────────────────────────────────────
 const arrow = '<span aria-hidden="true">→</span>';
+const sampleFlag = (p) => (p.sample ? '<span class="sample-flag">Sample</span>' : p.draft ? '<span class="sample-flag">Draft</span>' : '');
 
-function cardHtml(p, { featured = false, delay = 0 } = {}) {
-  const flag = p.sample ? '<span class="chip chip--flag">Sample</span>' : p.draft ? '<span class="chip chip--flag">Draft</span>' : '';
-  return `<a class="news-card${featured ? ' is-featured' : ''}" href="${p.url}" data-category="${esc(p.category)}" data-reveal style="--d:${delay}">
-  <div class="news-meta"><span class="chip">${esc(p.category)}</span>${flag}<time datetime="${p.date}">${fmtDate(p.date)}</time></div>
-  <h2>${esc(p.title)}</h2>
-  <p>${esc(p.summary)}</p>
-  <span class="more">Read update ${arrow}</span>
-</a>`;
+// A title set as two lines, the second in italics: "What’s live at / Reach Point Capital".
+function titleHtml(title, lineBreak) {
+  const words = title.split(/\s+/).filter(Boolean).map(esc);
+  if (words.length < 4) return words.join(' ');
+  const cut = words.length - Math.floor(words.length / 2);
+  return `${words.slice(0, cut).join(' ')}${lineBreak ? '<br>' : ' '}<em>${words.slice(cut).join(' ')}</em>`;
 }
 
-function indexBody(posts) {
-  const counts = new Map();
-  for (const p of posts) counts.set(p.category, (counts.get(p.category) || 0) + 1);
-  const filters = counts.size > 1
-    ? `<div class="filter-bar" role="group" aria-label="Filter updates by category" data-filter-bar>
-        <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All <span>${posts.length}</span></button>
-        ${CATEGORIES.filter((c) => counts.has(c)).map((c) => `<button type="button" class="filter-chip" data-filter="${c}" aria-pressed="false">${c} <span>${counts.get(c)}</span></button>`).join('\n        ')}
-      </div>`
-    : '';
-  const list = posts.length
-    ? `${filters}
-      <div class="news-grid" data-news-grid>
-        ${posts.map((p, i) => cardHtml(p, { featured: i === 0, delay: Math.min(i, 5) })).join('\n        ')}
-      </div>`
-    : `<div class="news-empty" data-reveal>
-        <svg class="empty-mark" viewBox="0 0 120 120" fill="none" aria-hidden="true"><path d="M14 104C14 54 54 14 104 14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M14 104C14 64 44 34 84 34" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".5"/><circle cx="104" cy="14" r="3" fill="currentColor"/></svg>
-        <h2>First updates coming soon.</h2>
-        <p>Company news, research notes and product updates will be published here. For press and general inquiries, write to <a href="mailto:info@reachpointcapital.com">info@reachpointcapital.com</a>.</p>
-      </div>`;
-  return `    <section class="page-hero">
-      <div class="container">
-        <div class="hero-eyebrow"><span class="eyebrow-rule"></span>Reach Point Capital</div>
-        <h1 class="page-title"><span class="line"><span>The</span></span> <span class="line"><em><span>Newsroom.</span></em></span></h1>
-        <p class="page-lede">Company news, research notes and product updates.</p>
-      </div>
-    </section>
-    <section class="news-section">
-      <div class="container">
-      ${list}
-      </div>
-    </section>`;
+function storyHtml(p) {
+  return `<a class="story" href="${p.url}"><canvas aria-hidden="true" width="1400" height="810" class="print" data-art="news"></canvas><div><span class="meta">${esc(p.category)} &nbsp;·&nbsp; ${fmtLong(p.date)}${sampleFlag(p)}</span><h2>${titleHtml(p.title, true)}</h2><p>${esc(p.summary)}</p><span class="underline">Read update</span></div></a>`;
+}
+
+function newsBand(posts) {
+  if (!posts.length) return '';
+  return `<section class="band"><div class="kicker"><i></i>Newsroom</div>${storyHtml(posts[0])}</section>`;
+}
+
+function newsRow(p) {
+  return `<a class="news-row" href="${p.url}"><span class="meta">${esc(p.category)} &nbsp;·&nbsp; ${fmtDate(p.date)}${sampleFlag(p)}</span><h2>${esc(p.title)}</h2><span class="turn" aria-hidden="true">→</span><p>${esc(p.summary)}</p></a>`;
+}
+
+function newsroomBody(posts) {
+  const [latest, ...rest] = posts;
+  const list = latest
+    ? `${storyHtml(latest)}${rest.length ? `<div class="news-list" aria-label="Earlier announcements">${rest.map(newsRow).join('')}</div>` : ''}`
+    : `<section class="essay news-empty"><div><div class="kicker"><i></i>Coming soon</div><h2>First updates <em>coming soon.</em></h2></div><div><p>Company news, research notes and product updates will be published here.</p></div></section>`;
+  return `<main id="main" class="inner page"><div class="heading"><div class="kicker"><i></i>Newsroom</div><h1>Firm <em>announcements.</em></h1></div>${list}<section class="essay"><div><div class="kicker"><i></i>Press inquiries</div><h2>Correspondence with the firm.</h2></div><div><p>For background on Reach Point Capital, its research platforms or its operating businesses, please contact the firm in Westport, Connecticut.</p><p>For questions about a published announcement, please include its title and publication date so we can direct your inquiry.</p><a class="underline" href="/contact/">Contact the firm ${arrow}</a></div></section></main>`;
 }
 
 function postBody(p, newer, older) {
-  const nav = (label, post, cls) => post
-    ? `<a class="post-nav-link ${cls}" href="${post.url}"><span class="post-nav-label">${label}</span><span class="post-nav-title">${esc(post.title)}</span></a>`
+  const link = (label, post) => post
+    ? `<a href="${post.url}"><span class="meta">${label}</span><span>${esc(post.title)}</span></a>`
     : '<span></span>';
-  return `    <article class="post">
-      <div class="container container--narrow">
-        <a class="back-link" href="/newsroom/"><span aria-hidden="true">←</span> Newsroom</a>
-        <header class="post-header">
-          <div class="news-meta"><span class="chip">${esc(p.category)}</span><time datetime="${p.date}">${fmtDate(p.date)}</time><span>${p.minutes} min read</span></div>
-          <h1 class="post-title">${esc(p.title)}</h1>
-          <p class="post-summary">${esc(p.summary)}</p>
-        </header>
-        ${p.sample ? '<p class="sample-banner">Placeholder post for the local preview. It is excluded from the production build.</p>' : ''}
-        <div class="prose">
+  const banner = p.sample
+    ? '<p class="banner">Placeholder post for the local preview. It is excluded from the production build.</p>'
+    : p.draft ? '<p class="banner">Draft post for the local preview. It is excluded from the production build.</p>' : '';
+  return `<main id="main" class="inner page"><article class="article"><a class="crumb" href="/newsroom/">Newsroom</a><div class="kicker"><i></i>${esc(p.category)} · ${fmtLong(p.date)} · ${p.minutes} min read</div><h1>${titleHtml(p.title, false)}</h1>
+<p class="intro">${esc(p.summary)}</p>${banner}<canvas aria-hidden="true" width="1400" height="810" class="print" data-art="news"></canvas>
 ${p.html}
-        </div>
-        <nav class="post-nav" aria-label="More updates">
-          ${nav('Newer', newer, 'is-newer')}
-          ${nav('Older', older, 'is-older')}
-        </nav>
-      </div>
-    </article>`;
+${newer || older ? `<nav class="post-nav" aria-label="More updates">${link('Newer', newer)}${link('Older', older)}</nav>` : ''}
+</article></main>`;
 }
 
 function postJsonLd(p) {
   if (p.sample || p.draft) return '';
-  const ld = {
+  return ldScript({
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
     headline: p.title,
@@ -287,8 +309,7 @@ function postJsonLd(p) {
     image: OG_IMAGE,
     author: { '@type': 'Organization', name: 'Reach Point Capital' },
     publisher: { '@type': 'Organization', name: 'Reach Point Capital', url: SITE },
-  };
-  return `  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`;
+  });
 }
 
 function feedXml(posts) {
@@ -323,7 +344,7 @@ async function loadLegal({ drafts }) {
   const pages = [];
   for (const f of files) {
     const slug = path.basename(f, '.md');
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || ['assets', 'newsroom', 'dist'].includes(slug)) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || RESERVED.includes(slug)) {
       throw new Error(`legal/${f}: file name must be lowercase words joined by dashes and must not clash with a site folder`);
     }
     const { meta, body } = frontMatter(`legal/${f}`, await fs.readFile(path.join(dir, f), 'utf8'));
@@ -345,54 +366,31 @@ async function loadLegal({ drafts }) {
     .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
 }
 
-// Adds a row of legal links to the footer (shared by every page). No pages built, no links.
+// Fills the footer's {{legal}} marker with the row of legal links (shared by every page). No pages built, no links.
 function withLegalLinks(footer, pages) {
-  if (!pages.length) return footer;
-  const links = pages.map((p) => `<a href="${p.url}">${esc(p.link)}</a>`).join('\n        ');
-  return footer.replace(/<\/div>\s*<\/footer>$/, `  <nav class="footer-legal" aria-label="Legal">\n        ${links}\n      </nav>\n    </div>\n  </footer>`);
+  const links = pages.length
+    ? `<nav class="footer-legal" aria-label="Legal">${pages.map((p) => `<a href="${p.url}">${esc(p.link)}</a>`).join('')}</nav>`
+    : '';
+  return footer.replace('{{legal}}', () => links);
 }
 
 function legalBody(p) {
   // Square-bracketed capitals in a draft are fill-in-the-blank markers for counsel; make them easy to spot.
   const html = p.draft ? p.html.replace(/\[([A-Z][^\]<]*)\]/g, '<mark class="placeholder">[$1]</mark>') : p.html;
-  return `    <article class="post">
-      <div class="container container--narrow">
-        <a class="back-link" href="/"><span aria-hidden="true">←</span> Home</a>
-        <header class="post-header">
-          <h1 class="post-title">${esc(p.title)}</h1>
-          ${p.summary ? `<p class="post-summary">${esc(p.summary)}</p>` : ''}
-          ${p.updated ? `<div class="news-meta"><span>Last updated ${esc(p.updated)}</span></div>` : ''}
-        </header>
-        ${p.draft ? '<p class="sample-banner">Draft for legal review. This text is a placeholder: it appears in the local preview only and is left out of the production build until <code>draft: true</code> is removed from its file in <code>legal/</code>.</p>' : ''}
-        <div class="prose">
+  return `<main id="main" class="inner page"><article class="article legal"><a class="crumb" href="/">Home</a><div class="kicker"><i></i>Legal</div><h1>${esc(p.title)}</h1>
+${p.summary ? `<p class="intro">${esc(p.summary)}</p>` : ''}${p.updated ? `<p class="legal-meta">Last updated ${esc(p.updated)}</p>` : ''}
+${p.draft ? '<p class="banner">Draft for legal review. This text is a placeholder: it appears in the local preview only and is left out of the production build until <code>draft: true</code> is removed from its file in <code>legal/</code>.</p>' : ''}
 ${html}
-        </div>
-      </div>
-    </article>`;
+</article></main>`;
 }
 
 function notFoundBody() {
-  return `    <section class="page-hero">
-      <div class="container">
-        <div class="hero-eyebrow"><span class="eyebrow-rule"></span>Error 404</div>
-        <h1 class="page-title"><span class="line"><span>Page not</span></span> <span class="line"><em><span>found.</span></em></span></h1>
-        <p class="page-lede">That address doesn’t lead anywhere. It may have moved, or the link may be mistyped.</p>
-      </div>
-    </section>
-    <section class="news-section">
-      <div class="container">
-        <div class="news-empty" data-reveal>
-          <h2>Where to next?</h2>
-          <p><a href="/">Home</a> &nbsp;·&nbsp; <a href="/newsroom/">Newsroom</a> &nbsp;·&nbsp; <a href="mailto:info@reachpointcapital.com">Contact us</a></p>
-        </div>
-      </div>
-    </section>`;
+  return `<main id="main" class="inner page page-404"><div class="heading"><div class="kicker"><i></i>Error 404</div><h1>Page <em>not found.</em></h1></div><section class="essay"><div><div class="kicker"><i></i>Where to next</div><h2>That address doesn’t lead anywhere.</h2></div><div><p>It may have moved, or the link may be mistyped. Try the home page or the newsroom, or write to us.</p><div class="tool-links"><a class="underline" href="/">Home ${arrow}</a><a class="underline" href="/newsroom/">Newsroom ${arrow}</a><a class="underline" href="/contact/">Contact ${arrow}</a></div></div></section></main>`;
 }
 
-function sitemapXml(posts, today, legal = []) {
+function sitemapXml(pages, posts, today, legal = []) {
   const urls = [
-    { loc: `${SITE}/`, lastmod: today, priority: '1.0' },
-    { loc: `${SITE}/research/`, lastmod: today, priority: '0.8' },
+    ...pages.map((p) => ({ loc: `${SITE}${p.meta.path}`, lastmod: today, priority: p.meta.path === '/' ? '1.0' : '0.8' })),
     { loc: `${SITE}/newsroom/`, lastmod: posts[0]?.date || today, priority: '0.8' },
     ...posts.map((p) => ({ loc: `${SITE}${p.url}`, lastmod: p.date, priority: '0.6' })),
     ...legal.map((p) => ({ loc: `${SITE}${p.url}`, lastmod: today, priority: '0.3' })),
@@ -410,12 +408,12 @@ ${urls.map((u) => `  <url>
 
 // ── build ──────────────────────────────────────────────────────────────────
 export async function build({ samples = false, drafts = false } = {}) {
-  const [home, posts, legal] = await Promise.all([
-    fs.readFile(path.join(ROOT, 'index.html'), 'utf8'),
+  const [base, pages, posts, legal] = await Promise.all([
+    loadParts(),
+    loadPages(),
     loadPosts({ samples, drafts }),
     loadLegal({ drafts }),
   ]);
-  const base = extractParts(home);
   const parts = { ...base, footer: withLegalLinks(base.footer, legal) };
 
   await fs.rm(DIST, { recursive: true, force: true });
@@ -434,37 +432,45 @@ export async function build({ samples = false, drafts = false } = {}) {
     await fs.writeFile(file, content);
   };
 
-  if (legal.length) await write('index.html', home.replace(base.footer, () => parts.footer)); // the home page's own footer gets the links too
+  // hand-written pages: pages/<name>.html → <path>index.html
+  const published = posts.filter((p) => !p.sample && !p.draft);
+  await Promise.all(pages.map(({ meta, body, file }) => {
+    if (meta.path === '/newsroom/') throw new Error(`pages/${file}: /newsroom/ is generated from newsroom/posts, not written by hand`);
+    return write(`${meta.path.slice(1)}index.html`, shell(parts, {
+      title: meta.title,
+      description: meta.description,
+      canonical: `${SITE}${meta.path}`,
+      nav: meta.nav,
+      bodyClass: meta.class,
+      scripts: (meta.scripts || '').split(',').map((s) => s.trim()).filter(Boolean).map((s) => `/assets/${s}.js`),
+      jsonLd: meta.jsonld === 'organization' ? ldScript(ORGANIZATION_LD) : '',
+      body: body.replace('{{newsroom-band}}', () => newsBand(published)),
+    }));
+  }));
+
   await Promise.all(legal.map((p) => write(`${p.slug}/index.html`, shell(parts, {
     title: `${p.title} — Reach Point Capital`,
     description: p.summary || p.title,
     canonical: `${SITE}${p.url}`,
     noindex: p.draft,
-    nav: null,
+    bodyClass: 'page-legal',
     body: legalBody(p),
   }))));
   await write('404.html', shell(parts, { // Vercel serves this for any address that does not exist
     title: 'Page not found — Reach Point Capital',
     description: 'The page you were looking for could not be found.',
     noindex: true,
-    nav: null,
+    bodyClass: 'page-404',
     body: notFoundBody(),
-  }));
-
-  await write('research/index.html', shell(parts, { // hand-written page body in pages/research.html
-    title: 'Reach Point Research — Reach Point Capital',
-    description: 'How Reach Point Research values a business and the claims on its cash flows, and the two research platforms we make available: Meridian and Tranche_.',
-    canonical: `${SITE}/research/`,
-    nav: 'research',
-    scripts: ['/assets/research.js'],
-    body: await fs.readFile(path.join(ROOT, 'pages', 'research.html'), 'utf8'),
   }));
 
   await write('newsroom/index.html', shell(parts, {
     title: 'Newsroom — Reach Point Capital',
     description: 'Company news, research notes and product updates from Reach Point Capital.',
     canonical: `${SITE}/newsroom/`,
-    body: indexBody(posts),
+    nav: 'newsroom',
+    bodyClass: 'page-newsroom',
+    body: newsroomBody(posts),
   }));
 
   await Promise.all(posts.map((p, i) => write(`newsroom/${p.slug}/index.html`, shell(parts, {
@@ -473,24 +479,25 @@ export async function build({ samples = false, drafts = false } = {}) {
     canonical: `${SITE}${p.url}`,
     ogType: 'article',
     noindex: p.sample || p.draft,
+    nav: 'newsroom',
+    bodyClass: 'page-newsroom page-post',
     jsonLd: postJsonLd(p),
     body: postBody(p, posts[i - 1], posts[i + 1]),
   }))));
 
-  const published = posts.filter((p) => !p.sample && !p.draft);
   await write('newsroom/feed.xml', feedXml(published));
   await write('newsroom/posts.json', JSON.stringify(posts.map((p) => ({
     slug: p.slug, title: p.title, date: p.date, dateLabel: fmtDate(p.date),
     category: p.category, summary: p.summary, url: p.url, sample: p.sample, draft: p.draft,
   })), null, 2));
-  await write('sitemap.xml', sitemapXml(published, new Date().toISOString().slice(0, 10), legal.filter((p) => !p.draft)));
+  await write('sitemap.xml', sitemapXml(pages, published, new Date().toISOString().slice(0, 10), legal.filter((p) => !p.draft)));
 
-  return { posts: posts.length, samples: posts.filter((p) => p.sample).length, legal: legal.length };
+  return { posts: posts.length, samples: posts.filter((p) => p.sample).length, legal: legal.length, pages: pages.length };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = new Set(process.argv.slice(2));
   build({ samples: args.has('--samples'), drafts: args.has('--drafts') })
-    .then(({ posts, samples, legal }) => console.log(`Built dist/ — ${posts} newsroom post${posts === 1 ? '' : 's'}${samples ? ` (${samples} sample)` : ''}, ${legal} legal page${legal === 1 ? '' : 's'}, 404 page`))
+    .then(({ posts, samples, legal, pages }) => console.log(`Built dist/ — ${pages} pages, ${posts} newsroom post${posts === 1 ? '' : 's'}${samples ? ` (${samples} sample)` : ''}, ${legal} legal page${legal === 1 ? '' : 's'}, 404 page`))
     .catch((err) => { console.error(`Build failed: ${err.message}`); process.exit(1); });
 }
