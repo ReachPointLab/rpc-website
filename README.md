@@ -17,6 +17,9 @@ npm run build   # production build into dist/ (this is what Vercel runs)
 | --- | --- |
 | `index.html` | The home page. Its `<head>`, background, header and footer are copied into every newsroom page by the build (they sit between the `shared`, `bg`, `<header>` and `<footer>` markers), so change them here, once. |
 | `assets/site.css`, `assets/site.js` | Styles and behavior for every page, including the animated background. Reduced-motion is respected. |
+| `assets/hero.js` | The mountain on the home hero: it draws the terrain once, then animates stars and a pointer light. It stands still under "reduce motion" and has a pause button. At 900px wide and below the mountain sits under the text (the same 900px is in `site.css`). |
+| `assets/research.js` | The animated valuation model on `/research/`. It shows the finished model under "reduce motion". |
+| `pages/*.html` | Hand-written page bodies that the build wraps in the shared head, header and footer. `pages/research.html` becomes `/research/`. |
 | `assets/theme-init.js` | Tiny script in `<head>` that applies the saved light/dark theme before first paint. |
 | `newsroom/posts/*.md` | Newsroom posts. See [`newsroom/README.md`](newsroom/README.md) for how to add one. |
 | `scripts/build.mjs` | Builds `dist/`: copies the site, generates the newsroom pages, RSS feed, `posts.json` and `sitemap.xml`. |

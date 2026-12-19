@@ -18,7 +18,7 @@ const OG_IMAGE = `${SITE}/assets/og-card.jpg`; // 1200x630 link-preview card
 const CATEGORIES = ['Company', 'Research', 'Product', 'Press'];
 const SKIP_AT_ROOT = new Set([
   '.git', '.gitignore', '.claude', '.vercel', '.DS_Store', 'node_modules', 'dist', 'docs',
-  'scripts', 'newsroom', 'legal', 'package.json', 'package-lock.json', 'vercel.json', 'README.md',
+  'scripts', 'newsroom', 'legal', 'pages', 'package.json', 'package-lock.json', 'vercel.json', 'README.md',
   'index.backup.2026-03-08.html',
 ]);
 
@@ -163,7 +163,8 @@ function extractParts(home) {
 
 // `nav` is the header link to mark as the current page (null for pages that are not in the nav).
 // `canonical` is left out for pages that should not name a canonical address, such as the 404 page.
-function shell(parts, { title, description, canonical, ogType = 'website', noindex = false, nav = 'newsroom', jsonLd = '', body }) {
+// `scripts` lists extra page-specific scripts to load after the shared one (for example the research page's model).
+function shell(parts, { title, description, canonical, ogType = 'website', noindex = false, nav = 'newsroom', jsonLd = '', scripts = [], body }) {
   const header = nav ? parts.header.replaceAll(`data-nav="${nav}"`, `data-nav="${nav}" aria-current="page"`) : parts.header;
   return `<!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -198,7 +199,7 @@ ${body}
   </main>
   ${parts.footer}
   <script src="/assets/site.js" defer></script>
-  <script defer src="/_vercel/insights/script.js"></script>
+${scripts.map((src) => `  <script src="${src}" defer></script>\n`).join('')}  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
 `;
@@ -391,6 +392,7 @@ function notFoundBody() {
 function sitemapXml(posts, today, legal = []) {
   const urls = [
     { loc: `${SITE}/`, lastmod: today, priority: '1.0' },
+    { loc: `${SITE}/research/`, lastmod: today, priority: '0.8' },
     { loc: `${SITE}/newsroom/`, lastmod: posts[0]?.date || today, priority: '0.8' },
     ...posts.map((p) => ({ loc: `${SITE}${p.url}`, lastmod: p.date, priority: '0.6' })),
     ...legal.map((p) => ({ loc: `${SITE}${p.url}`, lastmod: today, priority: '0.3' })),
@@ -447,6 +449,15 @@ export async function build({ samples = false, drafts = false } = {}) {
     noindex: true,
     nav: null,
     body: notFoundBody(),
+  }));
+
+  await write('research/index.html', shell(parts, { // hand-written page body in pages/research.html
+    title: 'Reach Point Research — Reach Point Capital',
+    description: 'How Reach Point Research values a business and the claims on its cash flows, and the two research platforms we make available: Meridian and Tranche_.',
+    canonical: `${SITE}/research/`,
+    nav: 'research',
+    scripts: ['/assets/research.js'],
+    body: await fs.readFile(path.join(ROOT, 'pages', 'research.html'), 'utf8'),
   }));
 
   await write('newsroom/index.html', shell(parts, {

@@ -91,7 +91,7 @@
                 </a>
                 <div class="dropdown-divider"></div>
                 <div class="dropdown-sub">
-                  <div class="dropdown-sub-label">Reach Point Research</div>
+                  <a href="/research/" class="dropdown-sub-label" data-nav="research">Reach Point Research <span aria-hidden="true">→</span></a>
                   <a href="https://meridian.reachpointcapital.com" target="_blank" rel="noopener" class="dropdown-sub-item">
                     <span>Meridian</span>
                     <span class="tag">Live</span>
@@ -135,6 +135,7 @@
       <div class="mobile-menu-inner">
         <div class="mm-group-label">Portfolio</div>
         <a href="https://reachpointlab.com" target="_blank" rel="noopener" class="mm-sub">Reach Point Lab <span>Consumer health app studio</span></a>
+        <a href="/research/" class="mm-sub" data-nav="research">Reach Point Research <span>How we research</span></a>
         <a href="https://meridian.reachpointcapital.com" target="_blank" rel="noopener" class="mm-sub">Meridian <span>Reach Point Research</span></a>
         <a href="/tranche/" class="mm-sub">Tranche_ <span>Credit capital structures from SEC filings</span></a>
         <div class="mm-group-label">Company</div>
@@ -185,6 +186,23 @@
           <span class="scroll-cue-line"></span>Scroll
         </a>
       </div>
+
+      <!-- Mountain art (assets/hero.js): decoration, plus one labelled marker for each division -->
+      <div class="hero-art" data-hero-art>
+        <canvas class="hero-stars" data-stars aria-hidden="true"></canvas>
+        <div class="hero-world" data-world aria-hidden="true">
+          <div class="hero-terrain" data-terrain></div>
+          <canvas class="hero-shine" data-shine></canvas>
+        </div>
+        <div class="hero-pins" data-pins>
+          <a class="pin" href="#lab" data-peak="0" aria-label="Reach Point Lab — see the Lab division"><span>Lab</span></a>
+          <a class="pin" href="#research" data-peak="1" aria-label="Reach Point Research — see the Research division"><span>Research</span></a>
+        </div>
+      </div>
+      <button class="hero-motion" type="button" data-motion aria-label="Pause motion" title="Pause motion">
+        <svg class="icon-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2.5" y="1.5" width="2.5" height="9" rx=".6"/><rect x="7" y="1.5" width="2.5" height="9" rx=".6"/></svg>
+        <svg class="icon-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.8v8.4a.5.5 0 0 0 .76.43l6.7-4.2a.5.5 0 0 0 0-.86L3.76 1.37A.5.5 0 0 0 3 1.8z"/></svg>
+      </button>
     </section>
 
     <hr class="section-rule" />
@@ -199,7 +217,7 @@
         <div class="portfolio-grid">
 
           <!-- RPL -->
-          <div class="portfolio-cell" data-reveal style="--d:0">
+          <div class="portfolio-cell" id="lab" data-reveal style="--d:0">
             <div class="portfolio-card">
               <div class="card-entity">Division I</div>
               <div class="card-name">Lab</div>
@@ -233,7 +251,7 @@
           </div>
 
           <!-- RPR -->
-          <div class="portfolio-cell" data-reveal style="--d:1">
+          <div class="portfolio-cell" id="research" data-reveal style="--d:1">
             <div class="portfolio-card">
               <div class="card-entity">Division II</div>
               <div class="card-name">Research</div>
@@ -245,9 +263,14 @@
                 <span class="tag-pill">Open Source</span>
                 <span class="tag-pill">React</span>
               </div>
-              <a href="https://meridian.reachpointcapital.com" target="_blank" rel="noopener" class="card-link">
-                Visit Meridian <span aria-hidden="true">→</span>
-              </a>
+              <div class="card-links">
+                <a href="https://meridian.reachpointcapital.com" target="_blank" rel="noopener" class="card-link">
+                  Visit Meridian <span aria-hidden="true">→</span>
+                </a>
+                <a href="/research/" class="card-link card-link--quiet">
+                  How we research <span aria-hidden="true">→</span>
+                </a>
+              </div>
               <div class="card-sub">
                 <div class="sub-label">Platform</div>
                 <div class="sub-item">
@@ -346,6 +369,7 @@
         <div class="footer-col">
           <div class="footer-col-title">Company</div>
           <a href="/#thesis">Thesis</a>
+          <a href="/research/">Research</a>
           <a href="/newsroom/">Newsroom</a>
           <a href="/newsroom/feed.xml">RSS feed</a>
           <a href="mailto:info@reachpointcapital.com">Contact</a>
@@ -359,6 +383,7 @@
   </footer>
 
   <script src="/assets/site.js" defer></script>
+  <script src="/assets/hero.js" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
