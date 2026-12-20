@@ -36,15 +36,15 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!links.hidden){dropdown(false);trigger.focus();return}
  if(e.key==='Escape'){if(nav.classList.contains('visible')){closeNav();menu.focus()}}
 });
-if($('#copy-address'))$('#copy-address').onclick=async()=>{
- const note=$('#copy-note'),addr=$('#address');
- try{await navigator.clipboard.writeText(addr.textContent);note.textContent='Email address copied.'}
+$$('.copy-address').forEach(button=>{button.onclick=async()=>{
+ const note=$('#copy-note'),addr=button.parentElement.querySelector('a'),text=addr.textContent.trim();
+ try{await navigator.clipboard.writeText(text);note.textContent=text+' copied.'}
  catch{
   const range=document.createRange();range.selectNodeContents(addr);
   const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-  note.textContent=document.execCommand('copy')?'Email address copied.':'Address selected. Use Copy to save it.';
+  note.textContent=document.execCommand('copy')?text+' copied.':'Address selected. Use Copy to save it.';
  }
-};
+}});
 
 const jumpToList=$('.directory-jump');
 if(jumpToList)jumpToList.onclick=()=>{

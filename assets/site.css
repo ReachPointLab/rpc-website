@@ -321,7 +321,7 @@ body:not(.page-index){background:radial-gradient(ellipse 65% 760px at 91% 125px,
 .facts dd{margin:0;text-align:right}
 .email{display:flex;align-items:center;gap:17px;width:fit-content;margin-top:32px;border-bottom:1px solid #a4bada7a;padding:10px 0}
 .email a{font-size:clamp(1rem,1.66vw,1.85rem)}
-#copy-address{width:40px;height:40px;display:grid;place-items:center;color:var(--cool)}
+.copy-address{width:40px;height:40px;display:grid;place-items:center;color:var(--cool)}
 #copy-note{display:block;min-height:2rem;margin-top:13px;color:var(--cool);font-size:.9rem}
 .site-end{border-top:1px solid var(--line)}
 .foot-columns{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;padding-block:62px}
@@ -591,8 +591,11 @@ body:not(.page-index){background:radial-gradient(ellipse 65% 760px at 91% 125px,
 .coast figure{margin:0 -4% 0 -2%}
 .coast .email{gap:24px;max-width:100%;padding-bottom:8px}
 .coast .email a{font-size:clamp(1rem,1.42vw,1.6rem)}
-#copy-address{width:auto;display:flex;gap:6px;min-height:42px;font-size:.86rem;padding-inline:6px}
-#copy-address:hover{color:white}
+.copy-address{width:auto;display:flex;gap:6px;min-height:42px;font-size:.86rem;padding-inline:6px}
+.copy-address:hover{color:white}
+.channels{display:grid;gap:26px;width:fit-content;max-width:100%;margin-top:34px}
+.channel .meta{display:block}
+.channel .email{width:100%;margin-top:6px}
 #copy-note{min-height:1.5rem;font-size:.85rem}
 .contact-notes{display:grid;grid-template-columns:1fr 1fr;gap:8%;border-top:1px solid var(--line);padding-top:clamp(32px,5vw,80px)}
 .contact-notes h2{font:400 clamp(2.05rem,3vw,4rem)/1.1 var(--serif);letter-spacing:-.035em}
@@ -630,12 +633,12 @@ body:not(.page-index){background:radial-gradient(ellipse 65% 760px at 91% 125px,
  .policy p,.policy li{font-size:1rem}
  .foot-columns .meta{font-size:.72rem}
 }
-@media(max-width:360px){.coast .email{gap:16px}#copy-address{padding:0;font-size:.78rem}.coast .email a{font-size:.8rem}}
+@media(max-width:360px){.coast .email{gap:16px}.copy-address{padding:0;font-size:.78rem}.coast .email a{font-size:.8rem}}
 
 @media(max-width:850px),(max-aspect-ratio:4/5){
  .mast:has([aria-label="Reach Point Lab home"]) #portfolio-links{grid-row:3}
  .coast .email{justify-content:space-between;width:100%;max-width:340px}
- #copy-address{min-width:44px;justify-content:center}
+ .copy-address{min-width:44px;justify-content:center}
 }
 
 #sensitivity p{margin-top:24px}
