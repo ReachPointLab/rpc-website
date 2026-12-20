@@ -2,6 +2,8 @@
 (()=>{
 'use strict';
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+// Old links to the single-page layout (/#about, /#thesis, /#latest) now open the pages that replaced those sections.
+{const moved={'#about':'/about/','#thesis':'/thesis/','#latest':'/newsroom/'}[location.hash];if(moved)location.replace(moved)}
 // Orthographic elevation field. Each ridge is displaced by band-limited gradient
 // noise. A front-to-back horizon test hides samples behind nearer slopes.
 const landscape = (() => {
