@@ -16,11 +16,16 @@ export const DIST = path.join(ROOT, process.env.RPC_OUT || 'dist');
 
 const SITE = 'https://reachpointcapital.com';
 const OG_IMAGE = `${SITE}/assets/og-card.jpg`; // 1200x630 link-preview card
+const LOGO = `${SITE}/logo-stacked.png`;
+const ORG_ID = `${SITE}/#organization`;
+const WEBSITE_ID = `${SITE}/#website`;
 const CATEGORIES = ['Company', 'Research', 'Product', 'Press'];
+const PAGE_TYPES = ['WebPage', 'AboutPage', 'ContactPage', 'CollectionPage']; // allowed values of a page's `schema` front matter
+const NEWSROOM_TITLE = 'Newsroom: Company News and Updates — Reach Point Capital';
+const NEWSROOM_DESCRIPTION = 'Company news, research notes and product updates from Reach Point Capital, the holding company behind Meridian, Tranche_ and Reach Point Lab.';
 const SKIP_AT_ROOT = new Set([
   '.git', '.gitignore', '.claude', '.vercel', '.DS_Store', 'node_modules', 'dist', 'docs',
   'scripts', 'newsroom', 'legal', 'pages', 'package.json', 'package-lock.json', 'vercel.json', 'README.md',
-  'index.backup.2026-03-08.html',
 ]);
 // Folders the site already uses, which a legal page may not take over.
 const RESERVED = ['assets', 'newsroom', 'dist', 'pages', 'research', 'lab', 'thesis', 'about', 'contact', 'tranche'];
@@ -33,6 +38,13 @@ const fmtDate = (iso) => new Date(`${iso}T00:00:00Z`)
 const fmtLong = (iso) => new Date(`${iso}T00:00:00Z`)
   .toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const rfc822 = (iso) => new Date(`${iso}T12:00:00Z`).toUTCString();
+// "December 12, 2026" (the way legal pages write their date) → "2026-12-12"; an empty string when it does not parse.
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function legalDateIso(text) {
+  const m = String(text).trim().match(/^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/);
+  const month = m ? MONTHS.indexOf(m[1]) : -1;
+  return month < 0 ? '' : `${m[3]}-${String(month + 1).padStart(2, '0')}-${m[2].padStart(2, '0')}`;
+}
 
 // ── markdown (headings, paragraphs, lists, quotes, code, links, bold/italic) ─
 function inline(text) {
@@ -168,6 +180,10 @@ async function loadPages() {
       if (!meta[key]) throw new Error(`pages/${f}: "${key}" is required in the front matter`);
     }
     if (!/^\/([a-z0-9-]+\/)*$/.test(meta.path)) throw new Error(`pages/${f}: "path" must look like /research/ or /`);
+    // `updated` is the date the page's content last changed; it becomes the sitemap's <lastmod>. A missing date leaves lastmod out rather than guessing.
+    if (meta.updated && !/^\d{4}-\d{2}-\d{2}$/.test(meta.updated)) throw new Error(`pages/${f}: "updated" must look like 2026-12-20`);
+    if (!meta.updated) console.warn(`pages/${f}: no "updated" date, so its sitemap entry will have no lastmod`);
+    if (meta.schema && !PAGE_TYPES.includes(meta.schema)) throw new Error(`pages/${f}: "schema" must be one of ${PAGE_TYPES.join(', ')}`);
     pages.push({ file: f, meta, body });
   }
   return pages;
@@ -187,19 +203,99 @@ const HEAD_LINKS = `  <meta name="theme-color" content="#07111F" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;1,400&family=Epilogue:wght@300;400;500;600&family=Syne:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/site.css" />`;
 
+// Structured data. The home page carries the full Organization and WebSite; every other page carries a WebPage (or a more specific
+// type), its breadcrumb trail and, where the page is about one, the application. Pages name the organization and site inline, because
+// a search engine reads each page's data on its own.
 const ORGANIZATION_LD = {
-  '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': ORG_ID,
   name: 'Reach Point Capital',
   legalName: 'Reach Point Capital LLC',
   url: `${SITE}/`,
-  logo: `${SITE}/logo-stacked.png`,
+  logo: LOGO,
   email: 'info@reachpointcapital.com',
   foundingDate: '2025',
+  duns: '144956431', // printed in the footer of every page
   description: 'A holding company building at the intersection of alternative investment research and applied technology.',
   address: { '@type': 'PostalAddress', addressLocality: 'Westport', addressRegion: 'CT', addressCountry: 'US' },
+  contactPoint: [
+    { '@type': 'ContactPoint', contactType: 'general inquiries', email: 'info@reachpointcapital.com' },
+    { '@type': 'ContactPoint', contactType: 'technical support', email: 'developer@reachpointcapital.com' },
+  ],
+  subOrganization: { '@type': 'Organization', name: 'Reach Point Lab', url: 'https://reachpointlab.com/' },
 };
+const WEBSITE_LD = {
+  '@type': 'WebSite',
+  '@id': WEBSITE_ID,
+  name: 'Reach Point Capital',
+  url: `${SITE}/`,
+  description: ORGANIZATION_LD.description,
+  inLanguage: 'en-US',
+  publisher: { '@id': ORG_ID },
+};
+const HOME_LD = { '@context': 'https://schema.org', '@graph': [ORGANIZATION_LD, WEBSITE_LD] };
+const ORG_REF = { '@type': 'Organization', '@id': ORG_ID, name: 'Reach Point Capital', url: `${SITE}/` };
+const WEBSITE_REF = { '@type': 'WebSite', '@id': WEBSITE_ID, name: 'Reach Point Capital', url: `${SITE}/` };
+
+// The two research platforms, described on their own pages (keyed by page path). Only facts the pages state: Meridian is free, Tranche_ is in beta.
+const APPLICATIONS = {
+  '/research/meridian/': {
+    '@type': 'WebApplication',
+    name: 'Meridian',
+    url: 'https://meridian.reachpointcapital.com/',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  '/research/tranche/': {
+    '@type': 'WebApplication',
+    name: 'Tranche_',
+    url: `${SITE}/tranche/`,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any',
+  },
+};
+
 const ldScript = (data) => `  <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`;
+
+// `trail` lists the pages between Home and this one, as [{ name, url }], this page last.
+function breadcrumb(url, trail) {
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: [{ name: 'Home', url: `${SITE}/` }, ...trail].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
+  };
+}
+
+function pageLd({ url, name, description, type = 'WebPage', modified = '', trail, extra = [] }) {
+  return ldScript({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': type, '@id': `${url}#webpage`, url, name, description, inLanguage: 'en-US',
+        ...(modified ? { dateModified: modified } : {}),
+        isPartOf: WEBSITE_REF, publisher: ORG_REF, breadcrumb: { '@id': `${url}#breadcrumb` },
+      },
+      breadcrumb(url, trail),
+      ...extra,
+    ],
+  });
+}
+
+// The name a page goes by in breadcrumbs and in llms.txt: its `crumb` front matter, else the part of the title before the dash.
+const crumbOf = (meta) => meta.crumb || meta.title.split(' — ')[0];
+
+// Pages between Home and `pathname` that exist as pages: /research/meridian/ → Research, Meridian.
+function trailFor(pathname, names) {
+  const parts = pathname.split('/').filter(Boolean);
+  const trail = [];
+  for (let i = 1; i <= parts.length; i++) {
+    const p = `/${parts.slice(0, i).join('/')}/`;
+    if (names.has(p)) trail.push({ name: names.get(p), url: `${SITE}${p}` });
+  }
+  return trail;
+}
 
 // `nav` names the header link(s) to mark as the current page, comma separated (empty for pages that are not in the nav).
 function markNav(header, nav) {
@@ -213,7 +309,8 @@ function markNav(header, nav) {
 // `body` is the page's own <main>. The home page places the header inside its mountain scene with a {{header}} marker.
 // `canonical` is left out for pages that should not name a canonical address, such as the 404 page.
 // `scripts` lists page-specific scripts to load after the shared one (for example the research page's model).
-function shell(parts, { title, description, canonical, ogType = 'website', noindex = false, nav = '', bodyClass = '', jsonLd = '', scripts = [], body }) {
+// `article` is a list of [property, content] pairs for Open Graph article tags (published time, section).
+function shell(parts, { title, description, canonical, ogType = 'website', article = [], noindex = false, nav = '', bodyClass = '', jsonLd = '', scripts = [], body }) {
   const header = markNav(parts.header, nav);
   const placed = body.includes('{{header}}') ? body.replace('{{header}}', () => header) : `${header}\n${body}`;
   return `<!DOCTYPE html>
@@ -223,11 +320,13 @@ function shell(parts, { title, description, canonical, ogType = 'website', noind
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
-${noindex ? '  <meta name="robots" content="noindex" />\n' : ''}${canonical ? `  <link rel="canonical" href="${canonical}" />\n` : ''}  <meta property="og:site_name" content="Reach Point Capital" />
+  <meta name="robots" content="${noindex ? 'noindex' : 'max-image-preview:large, max-snippet:-1'}" />
+${canonical ? `  <link rel="canonical" href="${canonical}" />\n` : ''}  <meta property="og:site_name" content="Reach Point Capital" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
 ${canonical ? `  <meta property="og:url" content="${canonical}" />\n` : ''}  <meta property="og:type" content="${ogType}" />
-  <meta property="og:image" content="${OG_IMAGE}" />
+  <meta property="og:locale" content="en_US" />
+${article.map(([property, content]) => `  <meta property="${property}" content="${esc(content)}" />\n`).join('')}  <meta property="og:image" content="${OG_IMAGE}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Reach Point Capital — Capital. Research. Technology." />
@@ -299,16 +398,26 @@ ${newer || older ? `<nav class="post-nav" aria-label="More updates">${link('Newe
 
 function postJsonLd(p) {
   if (p.sample || p.draft) return '';
+  const url = `${SITE}${p.url}`;
   return ldScript({
     '@context': 'https://schema.org',
-    '@type': 'NewsArticle',
-    headline: p.title,
-    description: p.summary,
-    datePublished: p.date,
-    mainEntityOfPage: `${SITE}${p.url}`,
-    image: OG_IMAGE,
-    author: { '@type': 'Organization', name: 'Reach Point Capital' },
-    publisher: { '@type': 'Organization', name: 'Reach Point Capital', url: SITE },
+    '@graph': [
+      {
+        '@type': 'NewsArticle',
+        '@id': `${url}#article`,
+        headline: p.title,
+        description: p.summary,
+        datePublished: p.date,
+        dateModified: p.date, // posts carry one date; a revised post would need its own `modified` field
+        inLanguage: 'en-US',
+        articleSection: p.category,
+        mainEntityOfPage: url,
+        image: OG_IMAGE,
+        author: { '@type': 'Organization', name: 'Reach Point Capital' },
+        publisher: { ...ORG_REF, logo: { '@type': 'ImageObject', url: LOGO } },
+      },
+      breadcrumb(url, [{ name: 'Newsroom', url: `${SITE}/newsroom/` }, { name: p.title, url }]),
+    ],
   });
 }
 
@@ -354,6 +463,7 @@ async function loadLegal({ drafts }) {
       title: meta.title,
       summary: meta.summary || '',
       updated: meta.updated || '',
+      modified: legalDateIso(meta.updated || ''),
       link: meta.link || meta.title,
       order: Number(meta.order) || 99,
       draft: meta.draft === 'true',
@@ -388,22 +498,56 @@ function notFoundBody() {
   return `<main id="main" class="inner page page-404"><div class="heading"><div class="kicker"><i></i>Error 404</div><h1>Page <em>not found.</em></h1></div><section class="essay"><div><div class="kicker"><i></i>Where to next</div><h2>That address doesn’t lead anywhere.</h2></div><div><p>It may have moved, or the link may be mistyped. Try the home page or the newsroom, or write to us.</p><div class="tool-links"><a class="underline" href="/">Home ${arrow}</a><a class="underline" href="/newsroom/">Newsroom ${arrow}</a><a class="underline" href="/contact/">Contact ${arrow}</a></div></div></section></main>`;
 }
 
-function sitemapXml(pages, posts, today, legal = []) {
+// <lastmod> is the date the page's content last changed (a page's `updated`, a post's date, a legal page's "Last updated" date), never the
+// build date: search engines stop trusting lastmod when every URL changes on every deploy. The home page also shows the latest post.
+// An entry with no known date simply has no lastmod. <priority> and <changefreq> are left out: Google and Bing ignore them.
+function sitemapXml(pages, posts, legal = []) {
+  const latest = posts[0]?.date || '';
+  const newest = (a, b) => (a > b ? a : b);
   const urls = [
-    ...pages.map((p) => ({ loc: `${SITE}${p.meta.path}`, lastmod: today, priority: p.meta.path === '/' ? '1.0' : '0.8' })),
-    { loc: `${SITE}/newsroom/`, lastmod: posts[0]?.date || today, priority: '0.8' },
-    ...posts.map((p) => ({ loc: `${SITE}${p.url}`, lastmod: p.date, priority: '0.6' })),
-    ...legal.map((p) => ({ loc: `${SITE}${p.url}`, lastmod: today, priority: '0.3' })),
+    ...pages.map((p) => ({ loc: `${SITE}${p.meta.path}`, lastmod: p.meta.path === '/' ? newest(p.meta.updated || '', latest) : p.meta.updated || '' })),
+    { loc: `${SITE}/newsroom/`, lastmod: latest },
+    ...posts.map((p) => ({ loc: `${SITE}${p.url}`, lastmod: p.date })),
+    ...legal.map((p) => ({ loc: `${SITE}${p.url}`, lastmod: p.modified })),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url>
-    <loc>${u.loc}</loc>
-    <lastmod>${u.lastmod}</lastmod>
-    <priority>${u.priority}</priority>
+    <loc>${u.loc}</loc>${u.lastmod ? `
+    <lastmod>${u.lastmod}</lastmod>` : ''}
   </url>`).join('\n')}
 </urlset>
 `;
+}
+
+// llms.txt: a plain-text map of the site for AI assistants, written from the same titles and descriptions the pages carry,
+// so it never says anything the pages do not.
+function llmsTxt(pages, posts, legal) {
+  const entry = (name, url, text) => `- [${name}](${url})${text ? `: ${text}` : ''}`;
+  const section = (title, lines) => `## ${title}\n${lines.join('\n')}\n`;
+  const pageEntries = (list) => [...list].sort((a, b) => a.meta.path.localeCompare(b.meta.path))
+    .map((p) => entry(crumbOf(p.meta), `${SITE}${p.meta.path}`, p.meta.description));
+  const research = pages.filter((p) => p.meta.path.startsWith('/research/'));
+  const lab = pages.filter((p) => p.meta.path === '/lab/');
+  const company = pages.filter((p) => !research.includes(p) && !lab.includes(p));
+  return `# Reach Point Capital
+
+> ${ORGANIZATION_LD.description} Reach Point Capital LLC is based in Westport, Connecticut.
+
+${section('Company', pageEntries(company))}
+${section('Reach Point Research', pageEntries(research))}
+${section('Reach Point Lab', pageEntries(lab))}
+${section('Newsroom', [
+    entry('Newsroom', `${SITE}/newsroom/`, NEWSROOM_DESCRIPTION),
+    ...posts.map((p) => entry(p.title, `${SITE}${p.url}`, p.summary)),
+    entry('RSS feed', `${SITE}/newsroom/feed.xml`, ''),
+  ])}
+${section('Online', [
+    entry('Meridian', 'https://meridian.reachpointcapital.com/', ''),
+    entry('Tranche_', `${SITE}/tranche/`, ''),
+    entry('Reach Point Lab', 'https://reachpointlab.com/', ''),
+  ])}
+${section('Legal', legal.map((p) => entry(p.title, `${SITE}${p.url}`, p.summary)))}`;
 }
 
 // ── build ──────────────────────────────────────────────────────────────────
@@ -434,16 +578,27 @@ export async function build({ samples = false, drafts = false } = {}) {
 
   // hand-written pages: pages/<name>.html → <path>index.html
   const published = posts.filter((p) => !p.sample && !p.draft);
+  const names = new Map([...pages.map(({ meta }) => [meta.path, crumbOf(meta)]), ['/newsroom/', 'Newsroom']]); // page path → breadcrumb name
   await Promise.all(pages.map(({ meta, body, file }) => {
     if (meta.path === '/newsroom/') throw new Error(`pages/${file}: /newsroom/ is generated from newsroom/posts, not written by hand`);
+    const url = `${SITE}${meta.path}`;
+    const app = APPLICATIONS[meta.path];
     return write(`${meta.path.slice(1)}index.html`, shell(parts, {
       title: meta.title,
       description: meta.description,
-      canonical: `${SITE}${meta.path}`,
+      canonical: url,
       nav: meta.nav,
       bodyClass: meta.class,
       scripts: (meta.scripts || '').split(',').map((s) => s.trim()).filter(Boolean).map((s) => `/assets/${s}.js`),
-      jsonLd: meta.jsonld === 'organization' ? ldScript(ORGANIZATION_LD) : '',
+      jsonLd: meta.jsonld === 'organization' ? ldScript(HOME_LD) : pageLd({
+        url,
+        name: meta.title,
+        description: meta.description,
+        type: meta.schema || 'WebPage',
+        modified: meta.updated,
+        trail: trailFor(meta.path, names),
+        extra: app ? [{ ...app, description: meta.description, inLanguage: 'en-US', publisher: ORG_REF }] : [],
+      }),
       body: body.replace('{{newsroom-band}}', () => newsBand(published)),
     }));
   }));
@@ -454,6 +609,13 @@ export async function build({ samples = false, drafts = false } = {}) {
     canonical: `${SITE}${p.url}`,
     noindex: p.draft,
     bodyClass: 'page-legal',
+    jsonLd: p.draft ? '' : pageLd({
+      url: `${SITE}${p.url}`,
+      name: `${p.title} — Reach Point Capital`,
+      description: p.summary || p.title,
+      modified: p.modified,
+      trail: [{ name: p.title, url: `${SITE}${p.url}` }],
+    }),
     body: legalBody(p),
   }))));
   await write('404.html', shell(parts, { // Vercel serves this for any address that does not exist
@@ -465,11 +627,19 @@ export async function build({ samples = false, drafts = false } = {}) {
   }));
 
   await write('newsroom/index.html', shell(parts, {
-    title: 'Newsroom — Reach Point Capital',
-    description: 'Company news, research notes and product updates from Reach Point Capital.',
+    title: NEWSROOM_TITLE,
+    description: NEWSROOM_DESCRIPTION,
     canonical: `${SITE}/newsroom/`,
     nav: 'newsroom',
     bodyClass: 'page-newsroom',
+    jsonLd: pageLd({
+      url: `${SITE}/newsroom/`,
+      name: NEWSROOM_TITLE,
+      description: NEWSROOM_DESCRIPTION,
+      type: 'CollectionPage',
+      modified: published[0]?.date,
+      trail: [{ name: 'Newsroom', url: `${SITE}/newsroom/` }],
+    }),
     body: newsroomBody(posts),
   }));
 
@@ -478,6 +648,7 @@ export async function build({ samples = false, drafts = false } = {}) {
     description: p.summary,
     canonical: `${SITE}${p.url}`,
     ogType: 'article',
+    article: [['article:published_time', p.date], ['article:modified_time', p.date], ['article:section', p.category]],
     noindex: p.sample || p.draft,
     nav: 'newsroom',
     bodyClass: 'page-newsroom page-post',
@@ -490,7 +661,9 @@ export async function build({ samples = false, drafts = false } = {}) {
     slug: p.slug, title: p.title, date: p.date, dateLabel: fmtDate(p.date),
     category: p.category, summary: p.summary, url: p.url, sample: p.sample, draft: p.draft,
   })), null, 2));
-  await write('sitemap.xml', sitemapXml(pages, published, new Date().toISOString().slice(0, 10), legal.filter((p) => !p.draft)));
+  const live = legal.filter((p) => !p.draft);
+  await write('sitemap.xml', sitemapXml(pages, published, live));
+  await write('llms.txt', llmsTxt(pages, published, live));
 
   return { posts: posts.length, samples: posts.filter((p) => p.sample).length, legal: legal.length, pages: pages.length };
 }
