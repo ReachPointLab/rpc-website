@@ -328,6 +328,12 @@ body:not(.page-index){background:radial-gradient(ellipse 65% 760px at 91% 125px,
 .foot-columns>div{display:flex;flex-direction:column;align-items:start;gap:12px}
 .foot-columns p{font-size:.99rem;margin-top:10px}
 .foot-columns .meta{margin-bottom:9px}
+/* Roomier tap targets, same layout: the 12px between footer links moves from the gap into each link's own padding. */
+.foot-columns>div:not(:first-child){gap:0}
+.foot-columns>div:not(:first-child) .meta{margin-bottom:15px}
+.foot-columns a:not(.brand,.meta){padding-block:6px}
+.footer-legal{row-gap:0}
+.footer-legal a,.baseline>a{padding-block:6px}
 .foot-columns a:not(.brand,.meta){font-size:.95rem}
 .baseline{border-top:1px solid var(--line);padding:27px 0 38px;font-size:.88rem;color:#a8bad3}
 @media(max-width:1000px){
