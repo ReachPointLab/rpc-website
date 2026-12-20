@@ -646,8 +646,6 @@ body:not(.page-index){background:radial-gradient(ellipse 65% 760px at 91% 125px,
 .sensitivity th:first-child{text-align:left}
 .sensitivity .base-case{background:#a9c9fa12;color:#dcf0ff}
 .sensitivity small{display:block;font-size:.72em}
-.lab-records h3{font:400 clamp(1.65rem,2.15vw,2.4rem)/1.12 var(--serif);margin:0 0 10px}
-.lab-records p+h3{margin-top:30px}
 .tool-links{display:flex;flex-wrap:wrap;gap:0 22px}
 .tool-links .launch{color:#dbe9ff}
 @media(max-width:380px){
