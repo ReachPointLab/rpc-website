@@ -28,6 +28,7 @@ const NEWSROOM_DESCRIPTION = 'Company news, research notes and product updates f
 const SKIP_AT_ROOT = new Set([
   '.git', '.gitignore', '.claude', '.vercel', '.DS_Store', 'node_modules', 'dist', 'docs',
   'scripts', 'newsroom', 'legal', 'pages', 'package.json', 'package-lock.json', 'vercel.json', 'README.md',
+  'AGENTS.md', 'CLAUDE.md', // instructions for AI agents, not part of the site
 ]);
 // Folders the site already uses, which a legal page may not take over.
 const RESERVED = ['assets', 'newsroom', 'dist', 'pages', 'research', 'lab', 'thesis', 'about', 'contact', 'tranche'];

@@ -53,6 +53,43 @@ is the safe way to check a change before it goes live.
 
 Placeholder posts (`sample: true`) and drafts (`draft: true`) are left out of production builds.
 
+The site owner approves every production push. Push a branch first, check its preview, then merge to `main`.
+
+## Search, DNS and email (read before touching DNS or SEO)
+
+**Search Console.** `reachpointcapital.com` is a Google Search Console *Domain* property (it covers `www` and every
+subdomain, including `meridian.` and Tranche_), owned by the company Google account "Reach Point Capital LLC". It was
+verified on 2026-12-20 with a DNS TXT record, and `https://reachpointcapital.com/sitemap.xml` is submitted. The build
+generates that sitemap, so there is nothing to resubmit; Google rereads it on its own. The property also lists an older
+Meridian sitemap, which belongs to the Meridian repo. Reach Point Lab has its own property (see its README).
+
+**DNS lives at Namecheap** (nameservers `dns1/dns2.registrar-servers.com`), not at Vercel. The records are:
+
+- `A @` and the `www` and `meridian` CNAMEs point at Vercel.
+- The MX record, the SPF TXT record, the `autodiscover` CNAME and a `MS=` TXT record are Microsoft 365 email.
+- One TXT record at `@` starting `google-site-verification=` is the Search Console proof.
+
+**Never delete or edit the `google-site-verification` record** (verification lapses) **or any mail record** (company
+email stops). To add a record, add a new row. Do not edit the SPF row. The owner signs in to Namecheap and Google;
+agents do not enter passwords.
+
+**SEO decisions that were deliberate. Do not "fix" them:**
+
+- No `/about` to `/about/` redirect and no `/index.html` redirect. A Vercel redirect like that loops without
+  `trailingSlash`, and `trailingSlash: true` would break Tranche_'s `/tranche/` API calls. The canonical tags already
+  consolidate the duplicate addresses.
+- No long-lived caching of `/assets/*`: the filenames are not hashed, so a cached file could never be replaced.
+- Fonts are not self-hosted (largest contentful paint is already about 0.5 s) and there are no per-page share images
+  (they need design work).
+- The three legal pages keep their short titles and descriptions, and their text is never edited for SEO. The same
+  goes for disclaimers and newsroom posts. Do not add performance, return or AUM claims, or anything that reads as
+  a solicitation, to titles, descriptions or schema.
+- `updated:` in a page's front matter feeds the sitemap's `lastmod`; set it only when what the page says changes.
+
+**Files at the repo root are published.** The build copies every root file and folder into the site unless its name
+is in `SKIP_AT_ROOT` in `scripts/build.mjs`. When you add an internal file at the root (notes, agent instructions,
+config), add its name there, or it will be public at `reachpointcapital.com/<name>`.
+
 ## Legal pages and the 404 page
 
 `legal/privacy.md`, `legal/terms.md` and `legal/disclaimer.md` become `/privacy/`, `/terms/` and `/disclaimer/`, and the
