@@ -2,7 +2,7 @@
 title: Terms of Use
 link: Terms
 order: 3
-updated: December 1, 2026
+updated: December 21, 2026
 summary: The terms for using reachpointcapital.com, Tranche_ and the Reach Point Research pages.
 ---
 
@@ -39,7 +39,9 @@ We may slow down, block or refuse requests that go beyond this, without notice, 
 
 ## Signing in (optional)
 
-You do not need an account to use Tranche_. If you choose to sign in, you do it with your Google account, and you must keep your Google account to yourself. Signing in gives you a place to keep your lists and a record of the companies you have asked for, and nothing else is unlocked. You can sign out, download what we hold about your account, and delete your account at any time, all inside Tranche_. What we collect when you sign in, and how long we keep it, is in our [Privacy Notice](/privacy/).
+You do not need an account to use Tranche_. If you choose to make one, you can sign in with an email address and a password, or with your Google account. Keep your password, your authenticator app and your recovery codes to yourself, give us an email address you can read, and tell us at info@reachpointcapital.com if you think someone else has got into your account. You are responsible for what is done while you are signed in. We may limit, suspend or close an account that is used to attack the service, to get around its limits, or in breach of these terms. Signing in gives you a place to keep your lists and a record of the companies you have asked for, and nothing else is unlocked.
+
+An enterprise account is a Tranche_ account we have approved after you asked. We review each request ourselves and may decline or end it at any time. Approval raises the number of requests the account may make; it does not promise any level of service, support or availability, and the paragraph below about changing or withdrawing Tranche_ applies to it too. You can sign out, download what we hold about your account, and delete your account at any time, all inside Tranche_. What we collect when you sign in, and how long we keep it, is in our [Privacy Notice](/privacy/).
 
 ## We may change or withdraw the service
 

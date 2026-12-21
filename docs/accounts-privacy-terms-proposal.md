@@ -1,7 +1,11 @@
-# PROPOSAL, NOT PUBLISHED: privacy and terms wording for the shared account
+# Privacy and terms wording for the shared account (APPLIED on the branch, goes live with the release)
 
-**Status: draft for the owner (and, ideally, a lawyer). Nothing here is live.** This file sits in `docs/`, which the build
-does not publish, and the live files `legal/privacy.md` and `legal/terms.md` are unchanged. The accounts described below do
+**Status, 2026-12-21: applied to `legal/privacy.md` and `legal/terms.md` on the branch `accounts-v2-access`, on the owner's
+"update those things". It is NOT live until that branch is merged to `main`, and it must go live in the same release as the
+accounts. It names Resend as the mail service (the only one the code supports); change that wording if another is chosen. It
+has not been reviewed by a lawyer. Product names stay "Meridian" until the rename ships.** This file sits in `docs/`, which the
+build does not publish. The notes below are the original proposal, kept for the reasoning; where the applied pages differ
+(Meridian not Multiple, the 24-hour address-change link, the queue sentence kept) the pages are right. The accounts described below do
 not exist for visitors until the owner deploys and configures them, so this wording should go live **in the same release**,
 not before (it would describe things that are not there) and not after (the live notice would then be wrong).
 
