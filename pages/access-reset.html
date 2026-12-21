@@ -1,0 +1,26 @@
+---
+path: /access/reset/
+title: Choose a new password — Reach Point Capital
+description: Choose a new password for your Reach Point account.
+nav: access
+class: page-access
+scripts: access
+noindex: true
+referrer: no-referrer
+updated: 2026-12-20
+---
+<main id="main" class="inner page access" data-view="reset">
+ <div class="heading"><div class="kicker"><i></i>Account</div><h1>Choose <em>a new password.</em></h1>
+ <p class="lede">Every device that was signed in is signed out when you save it. If two-step sign-in is on, you will still be asked for a code.</p></div>
+ <noscript><p class="notice err">Choosing a password needs JavaScript. Please turn it on for this site.</p></noscript>
+ <div class="access-body access-narrow">
+ <p class="notice" data-notice role="status" aria-live="polite"></p>
+ <form data-form="reset" novalidate hidden>
+ <div class="field"><label for="password">New password</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="12" required><span class="hint">At least 12 characters. A few words in a row works well; there are no other rules.</span></div>
+ <div class="field"><label for="password2">New password again</label><input id="password2" name="password2" type="password" autocomplete="new-password" required></div>
+ <div class="actions"><button class="btn" type="submit">Save password</button></div>
+ </form>
+ <div data-panel="done" hidden><div class="actions"><a class="btn" href="/access/">Sign in</a></div></div>
+ <div data-panel="missing" hidden><p class="note">This link is incomplete or has expired. Ask for a new one.</p><div class="actions"><a class="btn" href="/access/forgot/">Send a new link</a></div></div>
+ </div>
+</main>

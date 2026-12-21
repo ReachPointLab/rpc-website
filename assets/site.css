@@ -740,3 +740,77 @@ body:not(.page-index){background:radial-gradient(ellipse 65% 760px at 91% 125px,
   #stage #world { transition: none !important; }
 }
 .tool-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px}
+
+/* ───────────────────────── Access pages (/access/): sign in, create an account, account settings ─────────────────────────
+   One sign-in for the company. These pages are noindex; their script is assets/access.js.                                      */
+
+/* The header's "Sign in" link: next to Contact, not one of the main tabs. */
+#nav a.sign-in { color: #9fb6d6; }
+#nav a.sign-in:hover, #nav a.sign-in[aria-current] { color: #fff; }
+
+.access [hidden] { display: none !important; }
+.access .heading { margin-bottom: clamp(28px, 4.5svh, 58px); }
+.access .heading h1 { font-size: clamp(3.2rem, min(5.6vw, 9.6svh), 7.4rem); }
+.access .lede { max-width: 52ch; margin-top: 22px; font: 300 clamp(1rem, 1.19vw, 1.28rem)/1.7 Epilogue, sans-serif; color: #becde1; text-wrap: pretty; }
+.access-body { display: grid; gap: clamp(28px, 4vw, 56px); padding-bottom: clamp(48px, 8svh, 110px); }
+.access-narrow { width: min(100%, 34rem); }
+
+.access-cards { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 84px); align-items: start; }
+.access-card { border-top: 1px solid var(--line); padding-top: 26px; display: grid; gap: 20px; align-content: start; }
+.access-card h2 { font: 400 clamp(2rem, 2.9vw, 3.6rem)/1.08 var(--serif); letter-spacing: -.035em; margin: 0; }
+.access-card p, .access p.note { font: 300 1rem/1.7 Epilogue, sans-serif; color: #becde1; max-width: 52ch; text-wrap: pretty; }
+.access-card ul { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; font: 300 1rem/1.65 Epilogue, sans-serif; color: #becde1; }
+.access-card .meta { margin-bottom: -8px; }
+
+.access form { display: grid; gap: 18px; }
+.access .field { display: grid; gap: 8px; }
+.access label, .access .label { font: 400 .79rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .105em; color: #acbed7; }
+.access input[type="text"], .access input[type="email"], .access input[type="password"], .access textarea {
+  width: 100%; min-height: 48px; padding: 11px 14px; background: #0a1526; color: var(--ink);
+  border: 1px solid #97accc70; border-radius: 3px; font: 400 1rem/1.4 Epilogue, Arial, sans-serif;
+}
+.access textarea { min-height: 112px; resize: vertical; }
+.access input:hover, .access textarea:hover { border-color: #b2d4ffa0; }
+.access input:focus-visible, .access textarea:focus-visible { outline: 2px solid #acccff; outline-offset: 2px; }
+.access .hint { font: 300 .92rem/1.5 Epilogue, sans-serif; color: #9baac0; }
+.access .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 26px; color: #fff; background: #b2d4ff1c; border: 1px solid #97accc99; border-radius: 3px; font-size: .95rem; text-decoration: none; cursor: pointer; width: fit-content; }
+.access .btn:hover { background: #b2d4ff30; border-color: #c9deff; }
+.access .btn[disabled], .access .btn[aria-busy="true"] { opacity: .55; cursor: progress; }
+.access .btn.quiet { background: none; border-color: #97accc47; color: #d1dff3; }
+.access .btn.danger { border-color: #ff9d8f80; color: #ffd3cc; background: #ff9d8f12; }
+.access .btn.danger:hover { background: #ff9d8f26; }
+.access .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.access a.underline { margin-top: 0; }
+.access .links { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.access .links a { min-height: 44px; display: inline-flex; align-items: center; color: #d1dff3; border-bottom: 1px solid #9bb7da77; }
+.access .links a:hover { color: #fff; border-color: #fff; }
+.access .divider { display: flex; align-items: center; gap: 16px; font: 400 .79rem var(--mono); text-transform: uppercase; letter-spacing: .105em; color: #8fa3bf; }
+.access .divider::before, .access .divider::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+
+.access .notice { padding: 14px 16px; border: 1px solid #97accc55; border-radius: 3px; background: #b2d4ff0f; font: 400 .98rem/1.55 Epilogue, sans-serif; color: #dbe7f8; max-width: 60ch; }
+.access .notice.ok { border-color: #9bd7d388; background: #9bd7d312; color: #d4f2ef; }
+.access .notice.err { border-color: #ff9d8f88; background: #ff9d8f12; color: #ffd9d3; }
+.access .notice:empty { display: none; }
+
+.access .secret { padding: 14px 16px; border: 1px dashed #97accc80; border-radius: 3px; font: 400 1.08rem/1.5 var(--mono); letter-spacing: .12em; word-break: break-all; color: #fff; user-select: all; }
+.access .uri { font: 400 .8rem/1.5 var(--mono); color: #9baac0; word-break: break-all; user-select: all; }
+.access .codes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; margin: 0; padding: 16px; list-style: none; border: 1px solid #97accc55; border-radius: 3px; font: 400 1.02rem/1.5 var(--mono); letter-spacing: .06em; color: #fff; max-width: 26rem; }
+.access ol.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; font: 300 1rem/1.65 Epilogue, sans-serif; color: #becde1; max-width: 56ch; }
+
+.acct-section { display: grid; gap: 16px; padding: 30px 0; border-top: 1px solid var(--line); }
+.acct-section h2 { font: 400 clamp(1.7rem, 2.3vw, 2.7rem)/1.1 var(--serif); letter-spacing: -.03em; margin: 0; }
+.acct-section .sub { display: grid; gap: 16px; padding: 18px 0 0; }
+.kv { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: 8px 24px; margin: 0; font: 300 1rem/1.6 Epilogue, sans-serif; color: #becde1; }
+.kv dt { font: 400 .79rem/1.9 var(--mono); text-transform: uppercase; letter-spacing: .105em; color: #acbed7; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+.pill { display: inline-block; padding: 1px 9px; border: 1px solid #97accc66; border-radius: 3px; font: 400 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #cfe0f8; }
+.pill.good { border-color: #9bd7d388; color: #9bd7d3; }
+
+@media (max-width: 850px), (max-aspect-ratio: 4/5) {
+  .access-cards { grid-template-columns: 1fr; }
+  .kv { grid-template-columns: 1fr; gap: 0; }
+  .kv dd { margin-bottom: 12px; }
+  .access .codes { grid-template-columns: 1fr; }
+  .access .btn { width: 100%; }
+  .access .actions .btn { width: 100%; }
+}

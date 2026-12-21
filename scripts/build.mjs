@@ -31,7 +31,7 @@ const SKIP_AT_ROOT = new Set([
   'AGENTS.md', 'CLAUDE.md', // instructions for AI agents, not part of the site
 ]);
 // Folders the site already uses, which a legal page may not take over.
-const RESERVED = ['assets', 'newsroom', 'dist', 'pages', 'research', 'lab', 'thesis', 'about', 'contact', 'tranche'];
+const RESERVED = ['assets', 'newsroom', 'dist', 'pages', 'research', 'lab', 'thesis', 'about', 'contact', 'tranche', 'access'];
 
 // ── small helpers ──────────────────────────────────────────────────────────
 const esc = (s) => String(s)
@@ -191,6 +191,11 @@ async function loadPages() {
     if (meta.updated && !/^\d{4}-\d{2}-\d{2}$/.test(meta.updated)) throw new Error(`pages/${f}: "updated" must look like 2026-12-20`);
     if (!meta.updated) console.warn(`pages/${f}: no "updated" date, so its sitemap entry will have no lastmod`);
     if (meta.schema && !PAGE_TYPES.includes(meta.schema)) throw new Error(`pages/${f}: "schema" must be one of ${PAGE_TYPES.join(', ')}`);
+    // `noindex: true` is for pages that belong to a visitor and not to search results (the /access/ pages): they are built with a noindex tag and
+    // no canonical address or structured data, and are left out of sitemap.xml, llms.txt and breadcrumbs. `referrer: no-referrer` keeps the
+    // address (which can carry a one-time link token) from being sent to anyone else.
+    if (meta.noindex && meta.noindex !== 'true') throw new Error(`pages/${f}: "noindex" must be true when present`);
+    if (meta.referrer && meta.referrer !== 'no-referrer') throw new Error(`pages/${f}: "referrer" must be no-referrer when present`);
     pages.push({ file: f, meta, body });
   }
   return pages;
@@ -317,7 +322,7 @@ function markNav(header, nav) {
 // `canonical` is left out for pages that should not name a canonical address, such as the 404 page.
 // `scripts` lists page-specific scripts to load after the shared one (for example the research page's model).
 // `article` is a list of [property, content] pairs for Open Graph article tags (published time, section).
-function shell(parts, { title, description, canonical, ogType = 'website', article = [], noindex = false, nav = '', bodyClass = '', jsonLd = '', scripts = [], body }) {
+function shell(parts, { title, description, canonical, ogType = 'website', article = [], noindex = false, referrer = '', analytics = true, nav = '', bodyClass = '', jsonLd = '', scripts = [], body }) {
   const header = markNav(parts.header, nav);
   const placed = body.includes('{{header}}') ? body.replace('{{header}}', () => header) : `${header}\n${body}`;
   return `<!DOCTYPE html>
@@ -328,7 +333,7 @@ function shell(parts, { title, description, canonical, ogType = 'website', artic
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   <meta name="robots" content="${noindex ? 'noindex' : 'max-image-preview:large, max-snippet:-1'}" />
-${canonical ? `  <link rel="canonical" href="${canonical}" />\n` : ''}  <meta property="og:site_name" content="Reach Point Capital" />
+${referrer ? `  <meta name="referrer" content="${referrer}" />\n` : ''}${canonical ? `  <link rel="canonical" href="${canonical}" />\n` : ''}  <meta property="og:site_name" content="Reach Point Capital" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
 ${canonical ? `  <meta property="og:url" content="${canonical}" />\n` : ''}  <meta property="og:type" content="${ogType}" />
@@ -350,7 +355,7 @@ ${parts.defs}
 ${placed}
 ${parts.footer}
 <script src="/assets/site.js" defer></script>
-${scripts.map((src) => `<script src="${src}" defer></script>\n`).join('')}<script defer src="/_vercel/insights/script.js"></script>
+${scripts.map((src) => `<script src="${src}" defer></script>\n`).join('')}${analytics ? '<script defer src="/_vercel/insights/script.js"></script>' : ''}
 </body>
 </html>
 `;
@@ -585,19 +590,24 @@ export async function build({ samples = false, drafts = false } = {}) {
 
   // hand-written pages: pages/<name>.html → <path>index.html
   const published = posts.filter((p) => !p.sample && !p.draft);
-  const names = new Map([...pages.map(({ meta }) => [meta.path, crumbOf(meta)]), ['/newsroom/', 'Newsroom']]); // page path → breadcrumb name
+  const indexable = pages.filter(({ meta }) => meta.noindex !== 'true'); // what search engines, the sitemap, llms.txt and breadcrumbs may name
+  const names = new Map([...indexable.map(({ meta }) => [meta.path, crumbOf(meta)]), ['/newsroom/', 'Newsroom']]); // page path → breadcrumb name
   await Promise.all(pages.map(({ meta, body, file }) => {
     if (meta.path === '/newsroom/') throw new Error(`pages/${file}: /newsroom/ is generated from newsroom/posts, not written by hand`);
     const url = `${SITE}${meta.path}`;
     const app = APPLICATIONS[meta.path];
+    const hidden = meta.noindex === 'true';
     return write(`${meta.path.slice(1)}index.html`, shell(parts, {
       title: meta.title,
       description: meta.description,
-      canonical: url,
+      canonical: hidden ? '' : url,
+      noindex: hidden,
+      referrer: meta.referrer || '',
+      analytics: !hidden, // account pages carry one-time links and are never counted
       nav: meta.nav,
       bodyClass: meta.class,
       scripts: (meta.scripts || '').split(',').map((s) => s.trim()).filter(Boolean).map((s) => `/assets/${s}.js`),
-      jsonLd: meta.jsonld === 'organization' ? ldScript(HOME_LD) : pageLd({
+      jsonLd: hidden ? '' : meta.jsonld === 'organization' ? ldScript(HOME_LD) : pageLd({
         url,
         name: meta.title,
         description: meta.description,
@@ -669,8 +679,8 @@ export async function build({ samples = false, drafts = false } = {}) {
     category: p.category, summary: p.summary, url: p.url, sample: p.sample, draft: p.draft,
   })), null, 2));
   const live = legal.filter((p) => !p.draft);
-  await write('sitemap.xml', sitemapXml(pages, published, live));
-  await write('llms.txt', llmsTxt(pages, published, live));
+  await write('sitemap.xml', sitemapXml(indexable, published, live));
+  await write('llms.txt', llmsTxt(indexable, published, live));
 
   return { posts: posts.length, samples: posts.filter((p) => p.sample).length, legal: legal.length, pages: pages.length };
 }

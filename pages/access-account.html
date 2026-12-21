@@ -1,0 +1,105 @@
+---
+path: /access/account/
+title: Your account — Reach Point Capital
+description: Manage your Reach Point account: two-step sign-in, password, email address, devices and your data.
+nav: access
+class: page-access
+scripts: access
+noindex: true
+referrer: no-referrer
+updated: 2026-12-20
+---
+<main id="main" class="inner page access" data-view="account">
+ <div class="heading"><div class="kicker"><i></i>Account</div><h1>Your <em>account.</em></h1></div>
+ <noscript><p class="notice err">Account settings need JavaScript. Please turn it on for this site.</p></noscript>
+ <div class="access-body">
+ <p class="notice" data-notice role="status" aria-live="polite"></p>
+ <div data-panel="signin" class="access-narrow" hidden><p class="note">Sign in to see your account.</p><div class="actions"><a class="btn" data-signin-link href="/access/">Sign in</a></div></div>
+ <div data-panel="main" hidden>
+
+ <section class="acct-section" aria-labelledby="h-you"><h2 id="h-you">You</h2>
+ <dl class="kv"><dt>Name</dt><dd data-f="name"></dd><dt>Email</dt><dd><span data-f="email"></span> <span class="pill" data-f="verified"></span></dd><dt>Account type</dt><dd data-f="type"></dd><dt>Signs in with</dt><dd data-f="methods"></dd></dl>
+ <div class="actions"><button class="btn quiet" type="button" data-signout>Sign out</button></div>
+ </section>
+
+ <section class="acct-section" aria-labelledby="h-2fa"><h2 id="h-2fa">Two-step sign-in</h2>
+ <p class="note" data-f="mfa-text"></p>
+ <div data-panel="mfa-off" hidden>
+ <form data-form="mfa-start" class="access-narrow" novalidate>
+ <div class="field"><label for="mfa-pw">Your password</label><input id="mfa-pw" name="password" type="password" autocomplete="current-password" required></div>
+ <div class="actions"><button class="btn" type="submit">Set up two-step sign-in</button></div>
+ </form>
+ <div data-panel="mfa-setup" class="sub access-narrow" hidden>
+ <ol class="steps"><li>In an authenticator app (any app that makes six-digit codes), add an account by entering this key.</li><li>Type the six-digit code the app shows now.</li></ol>
+ <p class="label">Key</p><p class="secret" data-f="mfa-secret"></p>
+ <p class="hint">Or open this address on the phone that has the app: <span class="uri" data-f="mfa-uri"></span></p>
+ <form data-form="mfa-enable" novalidate>
+ <div class="field"><label for="mfa-code">Code from the app</label><input id="mfa-code" name="code" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9 ]*" maxlength="9" required></div>
+ <div class="actions"><button class="btn" type="submit">Turn on</button></div>
+ </form>
+ </div>
+ </div>
+ <div data-panel="mfa-on" hidden>
+ <div data-panel="codes" class="sub access-narrow" hidden>
+ <p class="notice ok">Two-step sign-in is on. Save these recovery codes now: this is the only time they are shown. Each one works once if you lose your phone.</p>
+ <ul class="codes" data-f="codes"></ul>
+ <div class="actions"><button class="btn quiet" type="button" data-copy-codes>Copy the codes</button><button class="btn" type="button" data-codes-done>I have saved them</button></div>
+ </div>
+ <form data-form="mfa-codes" class="access-narrow" novalidate>
+ <p class="label">New recovery codes</p><p class="hint">Making new codes cancels the old ones. Enter your password and a current code.</p>
+ <div class="field"><label for="rc-pw">Your password</label><input id="rc-pw" name="password" type="password" autocomplete="current-password" required></div>
+ <div class="field"><label for="rc-code">Code from the app</label><input id="rc-code" name="code" type="text" autocomplete="one-time-code" required></div>
+ <div class="actions"><button class="btn quiet" type="submit">Make new recovery codes</button></div>
+ </form>
+ <form data-form="mfa-off" class="access-narrow" novalidate data-individual-only>
+ <p class="label">Turn off</p>
+ <div class="field"><label for="off-pw">Your password</label><input id="off-pw" name="password" type="password" autocomplete="current-password" required></div>
+ <div class="field"><label for="off-code">Code from the app (or a recovery code)</label><input id="off-code" name="code" type="text" autocomplete="one-time-code" required></div>
+ <div class="actions"><button class="btn danger" type="submit">Turn off two-step sign-in</button></div>
+ </form>
+ </div>
+ </section>
+
+ <section class="acct-section" aria-labelledby="h-pw"><h2 id="h-pw">Password</h2>
+ <p class="note" data-panel="pw-none" hidden>This account signs in with Google and has no password. To add one, <a href="/access/forgot/">ask for a password link</a>; it is sent to the address above.</p>
+ <form data-form="password" class="access-narrow" novalidate data-needs-password>
+ <div class="field"><label for="cur-pw">Current password</label><input id="cur-pw" name="current" type="password" autocomplete="current-password" required></div>
+ <div class="field"><label for="new-pw">New password</label><input id="new-pw" name="next" type="password" autocomplete="new-password" minlength="12" required><span class="hint">At least 12 characters.</span></div>
+ <div class="field"><label for="new-pw2">New password again</label><input id="new-pw2" name="next2" type="password" autocomplete="new-password" required></div>
+ <div class="actions"><button class="btn" type="submit">Change password</button></div>
+ </form>
+ </section>
+
+ <section class="acct-section" aria-labelledby="h-em"><h2 id="h-em">Email address</h2>
+ <form data-form="email" class="access-narrow" novalidate data-needs-password>
+ <p class="hint">We send a link to the new address; the change happens when you open it, and the old address is told.</p>
+ <div class="field"><label for="new-em">New email address</label><input id="new-em" name="email" type="email" autocomplete="email" required></div>
+ <div class="field"><label for="em-pw">Your password</label><input id="em-pw" name="password" type="password" autocomplete="current-password" required></div>
+ <div class="field" data-needs-mfa hidden><label for="em-code">Code from the app</label><input id="em-code" name="code" type="text" autocomplete="one-time-code"></div>
+ <div class="actions"><button class="btn" type="submit">Send the link</button></div>
+ </form>
+ </section>
+
+ <section class="acct-section" aria-labelledby="h-dev"><h2 id="h-dev">Devices</h2>
+ <p class="note">Signed in somewhere you no longer use? This signs out every other device. This one stays signed in.</p>
+ <div class="actions"><button class="btn quiet" type="button" data-revoke>Sign out other devices</button></div>
+ </section>
+
+ <section class="acct-section" aria-labelledby="h-ent"><h2 id="h-ent">Enterprise access</h2>
+ <p class="note" data-f="ent-text"></p>
+ <div class="actions"><a class="btn quiet" data-f="ent-link" href="/access/enterprise/">Request enterprise access</a></div>
+ </section>
+
+ <section class="acct-section" aria-labelledby="h-data"><h2 id="h-data">Your data</h2>
+ <p class="note">Download everything we hold about this account, or delete the account and everything attached to it. Deleting cannot be undone.</p>
+ <div class="actions"><a class="btn quiet" href="/tranche/api/me/export" download="reach-point-account.json">Download my data</a></div>
+ <form data-form="delete" class="sub access-narrow" novalidate>
+ <p class="label">Delete this account</p>
+ <div class="field" data-needs-password><label for="del-pw">Your password</label><input id="del-pw" name="password" type="password" autocomplete="current-password"></div>
+ <div class="field" data-needs-mfa hidden><label for="del-code">Code from the app</label><input id="del-code" name="code" type="text" autocomplete="one-time-code"></div>
+ <div class="actions"><button class="btn danger" type="submit">Delete my account</button></div>
+ </form>
+ </section>
+ </div>
+ </div>
+</main>

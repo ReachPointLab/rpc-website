@@ -1,0 +1,37 @@
+---
+path: /access/enterprise/
+title: Request enterprise access — Reach Point Capital
+description: Ask for enterprise access to Tranche_. Requests are reviewed individually.
+nav: access
+class: page-access
+scripts: access
+noindex: true
+referrer: no-referrer
+updated: 2026-12-20
+---
+<main id="main" class="inner page access" data-view="enterprise">
+ <div class="heading"><div class="kicker"><i></i>Enterprise</div><h1>Request <em>enterprise access.</em></h1>
+ <p class="lede">We review requests individually and reply by email.</p></div>
+ <noscript><p class="notice err">This page needs JavaScript. Please turn it on for this site.</p></noscript>
+ <div class="access-body">
+ <p class="notice" data-notice role="status" aria-live="polite"></p>
+ <div class="access-cards">
+ <section class="access-card" aria-labelledby="gets"><h2 id="gets">What an approved account gets</h2>
+ <ul><li>A larger Tranche_ allowance: more extraction requests a day, and more at once, than an individual account.</li>
+ <li>Two-step sign-in on the account, which is required on every enterprise account.</li></ul>
+ <p>That is the whole list today. If it changes, this page will say so.</p></section>
+ <section class="access-card access-narrow" aria-labelledby="ask"><h2 id="ask">Your request</h2>
+ <div data-panel="signin" hidden><p class="note">Sign in, or create an account and confirm its email address, then come back to this page.</p><div class="actions"><a class="btn" data-signin-link href="/access/">Sign in</a><a class="btn quiet" href="/access/register/">Create an account</a></div></div>
+ <div data-panel="status" hidden><p class="note" data-f="status-text"></p><div class="actions" data-f="status-actions"></div></div>
+ <form data-form="enterprise" novalidate hidden>
+ <div class="field"><label for="company">Company or firm</label><input id="company" name="company" type="text" maxlength="120" autocomplete="organization" required></div>
+ <div class="field"><label for="role">Your role</label><input id="role" name="role" type="text" maxlength="80" autocomplete="organization-title" required></div>
+ <div class="field"><label for="useCase">What would you use it for?</label><textarea id="useCase" name="useCase" maxlength="600" required></textarea></div>
+ <div class="field"><label for="message">Anything else? <span class="hint">(optional)</span></label><textarea id="message" name="message" maxlength="1000"></textarea></div>
+ <div class="actions"><button class="btn" type="submit">Send the request</button></div>
+ <p class="hint">Your name and email address come from your account.</p>
+ </form>
+ </section>
+ </div>
+ </div>
+</main>
