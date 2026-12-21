@@ -86,7 +86,7 @@ agents do not enter passwords.
   a solicitation, to titles, descriptions or schema.
 - `updated:` in a page's front matter feeds the sitemap's `lastmod`; set it only when what the page says changes.
 - Meridian was renamed Multiple on 2026-12-21. The page moved from `/research/meridian/` to `/research/multiple/`, with a permanent
-  redirect in `vercel.json` (the destination is a different path, so it cannot loop). The app itself stays at meridian.reachpointcapital.com.
+  redirect in `vercel.json`, one rule per slash form because Vercel treats `/research/meridian` and `/research/meridian/` as different sources (the destination is a different path, so it cannot loop). `npm run dev` does not apply Vercel redirects, so test them on the live site. The app itself stays at meridian.reachpointcapital.com.
 
 **Files at the repo root are published.** The build copies every root file and folder into the site unless its name
 is in `SKIP_AT_ROOT` in `scripts/build.mjs`. When you add an internal file at the root (notes, agent instructions,

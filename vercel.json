@@ -4,6 +4,7 @@
   "outputDirectory": "dist",
   "redirects": [
     { "source": "/research/meridian", "destination": "/research/multiple/", "permanent": true },
+    { "source": "/research/meridian/", "destination": "/research/multiple/", "permanent": true },
     { "source": "/tranche", "destination": "/tranche/", "permanent": false }
   ],
   "rewrites": [
