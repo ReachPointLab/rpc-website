@@ -2,7 +2,7 @@
 title: Disclaimer
 link: Disclaimer
 order: 2
-updated: November 13, 2026
+updated: December 21, 2026
 summary: Important information about the content of this website and about Tranche_.
 ---
 
@@ -37,11 +37,11 @@ Statements about plans, expectations or future results are forward-looking, invo
 
 ## Third-party information and links
 
-Links to other sites, including Reach Point Lab and Meridian, are provided for convenience. We are not responsible for content we do not control. Information from third-party sources, including company filings, is believed to be reliable but is not guaranteed.
+Links to other sites, including Reach Point Lab and Multiple (formerly Meridian), are provided for convenience. We are not responsible for content we do not control. Information from third-party sources, including company filings, is believed to be reliable but is not guaranteed.
 
-## Market data in Meridian
+## Market data in Multiple
 
-Market and economic data shown in Meridian comes from third-party sources, may be delayed or inaccurate, and should not be relied on for trading decisions.
+Market and economic data shown in Multiple comes from third-party sources, may be delayed or inaccurate, and should not be relied on for trading decisions.
 
 ## Accuracy and changes
 

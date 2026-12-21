@@ -2,16 +2,16 @@
 title: Privacy Notice
 link: Privacy
 order: 1
-updated: December 12, 2026
+updated: December 21, 2026
 summary: What reachpointcapital.com and Tranche_ collect about visitors, why, and who handles it.
 ---
 
-This notice explains what information Reach Point Capital LLC ("Reach Point Capital", "we"), of Westport, Connecticut, collects when you visit reachpointcapital.com, including the newsroom and the Tranche_ tool at reachpointcapital.com/tranche/, how we use it, and who else handles it. It is written in plain English on purpose, for visitors in the United States. It also covers the Reach Point account that you can use on Meridian (meridian.reachpointcapital.com) as well as Tranche_, but not anything else Meridian does. It does not cover other sites we link to, including Reach Point Lab; check what each of those says.
+This notice explains what information Reach Point Capital LLC ("Reach Point Capital", "we"), of Westport, Connecticut, collects when you visit reachpointcapital.com, including the newsroom and the Tranche_ tool at reachpointcapital.com/tranche/, how we use it, and who else handles it. It is written in plain English on purpose, for visitors in the United States. It also covers the Reach Point account that you can use on Multiple, formerly Meridian (meridian.reachpointcapital.com), as well as Tranche_, but not anything else Multiple does. It does not cover other sites we link to, including Reach Point Lab; check what each of those says.
 
 ## The short version
 
 - **Using Tranche_ without an account changes nothing.** You do not need to sign in to use any part of Tranche_. If you do not sign in, we create no account for you and Tranche_ sets no cookie.
-- **Signing in is optional, and only with Google.** One Reach Point account works on both Tranche_ and Meridian. If you sign in, we keep your Google account id, your email address and your name, plus a few things about your use of Tranche_ while you are signed in (listed under "Accounts" below), and Tranche_ sets a cookie to keep you signed in.
+- **Signing in is optional, and only with Google.** One Reach Point account works on both Tranche_ and Multiple. If you sign in, we keep your Google account id, your email address and your name, plus a few things about your use of Tranche_ while you are signed in (listed under "Accounts" below), and Tranche_ sets a cookie to keep you signed in.
 - **You are in control of your account.** You can sign out, download everything we hold about your account, and delete it, all in Tranche_.
 - Our servers and our hosting providers keep ordinary request records, including your IP address.
 - We do not run advertising trackers and we do not sell personal information.
@@ -64,7 +64,7 @@ If you sign in, we store:
 - **Your sessions:** a record for each browser you are signed in on, holding a scrambled (hashed) form of its session id, when it was created and last used, and when it expires. A session ends 30 days after you last use it, and an account can have at most 10 sessions at a time (signing in an eleventh time ends the oldest). Signing out ends the session straight away.
 - **The companies you asked for:** the company symbol, the form (10-K or 10-Q) and the time of the request.
 - **Your saved lists:** your watchlist and named lists of companies, up to 32 KB.
-- **Your Meridian data (only if you use Meridian while signed in):** your Meridian watchlist (up to 200 tickers) and the notes you write on tickers (up to 20 KB each, up to 500 notes). They are kept in the same database as the rest of your account and are included in the download and the deletion described above. Deleting your account on either site deletes it on both.
+- **Your Multiple data (only if you use Multiple while signed in):** your Multiple watchlist (up to 200 tickers) and the notes you write on tickers (up to 20 KB each, up to 500 notes). They are kept in the same database as the rest of your account and are included in the download and the deletion described above. Deleting your account on either site deletes it on both.
 
 We use this to keep you signed in, to show you your own lists and requests, and to count your requests against your account rather than your IP address, so that signing in on a second device does not give you a second allowance. We do not use it for advertising or analytics, and we do not sell it. The job record for a company you asked for carries only the random internal account number; once you delete your account, that number no longer points to anyone. The capital structures Tranche_ saves are public SEC data and are not part of your account.
 
@@ -72,7 +72,7 @@ We use this to keep you signed in, to show you your own lists and requests, and 
 
 - **Without an account, Tranche_ sets no cookies.**
 - **While you sign in,** Tranche_ sets a short-lived cookie called `tranche_signin`. It holds random values that let us check the sign-in came back to the same browser, and it lasts 10 minutes.
-- **After you sign in,** we set a cookie called `__Secure-rpc_session`. It holds a random session id, is sent to reachpointcapital.com and its sub-sites (Tranche_ and Meridian), which is how one sign-in works on both, is marked HttpOnly (page scripts cannot read it), Secure (sent over https only) and SameSite=Lax, and lasts up to 30 days. It replaces an older cookie called `tranche_session`, which is removed the next time you sign in or out. Both are removed when you sign out or delete your account.
+- **After you sign in,** we set a cookie called `__Secure-rpc_session`. It holds a random session id, is sent to reachpointcapital.com and its sub-sites (Tranche_ and Multiple), which is how one sign-in works on both, is marked HttpOnly (page scripts cannot read it), Secure (sent over https only) and SameSite=Lax, and lasts up to 30 days. It replaces an older cookie called `tranche_session`, which is removed the next time you sign in or out. Both are removed when you sign out or delete your account.
 - These cookies exist only to sign you in. Tranche_ sets no tracking or advertising cookies.
 
 **Your browser**

@@ -24,7 +24,7 @@ const WEBSITE_ID = `${SITE}/#website`;
 const CATEGORIES = ['Company', 'Research', 'Product', 'Press'];
 const PAGE_TYPES = ['WebPage', 'AboutPage', 'ContactPage', 'CollectionPage']; // allowed values of a page's `schema` front matter
 const NEWSROOM_TITLE = 'Newsroom: Company News and Updates — Reach Point Capital';
-const NEWSROOM_DESCRIPTION = 'Company news, research notes and product updates from Reach Point Capital, the holding company behind Meridian, Tranche_ and Reach Point Lab.';
+const NEWSROOM_DESCRIPTION = 'Company news, research notes and product updates from Reach Point Capital, the holding company behind Multiple, Tranche_ and Reach Point Lab.';
 const SKIP_AT_ROOT = new Set([
   '.git', '.gitignore', '.claude', '.vercel', '.DS_Store', 'node_modules', 'dist', 'docs',
   'scripts', 'newsroom', 'legal', 'pages', 'package.json', 'package-lock.json', 'vercel.json', 'README.md',
@@ -244,11 +244,12 @@ const HOME_LD = { '@context': 'https://schema.org', '@graph': [ORGANIZATION_LD, 
 const ORG_REF = { '@type': 'Organization', '@id': ORG_ID, name: 'Reach Point Capital', url: `${SITE}/` };
 const WEBSITE_REF = { '@type': 'WebSite', '@id': WEBSITE_ID, name: 'Reach Point Capital', url: `${SITE}/` };
 
-// The two research platforms, described on their own pages (keyed by page path). Only facts the pages state: Meridian is free, Tranche_ is in beta.
+// The two research platforms, described on their own pages (keyed by page path). Only facts the pages state: Multiple (formerly Meridian) is free, Tranche_ is in beta.
 const APPLICATIONS = {
-  '/research/meridian/': {
+  '/research/multiple/': {
     '@type': 'WebApplication',
-    name: 'Meridian',
+    name: 'Multiple',
+    alternateName: 'Meridian',
     url: 'https://meridian.reachpointcapital.com/',
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Any',
@@ -293,7 +294,7 @@ function pageLd({ url, name, description, type = 'WebPage', modified = '', trail
 // The name a page goes by in breadcrumbs and in llms.txt: its `crumb` front matter, else the part of the title before the dash.
 const crumbOf = (meta) => meta.crumb || meta.title.split(' — ')[0];
 
-// Pages between Home and `pathname` that exist as pages: /research/meridian/ → Research, Meridian.
+// Pages between Home and `pathname` that exist as pages: /research/multiple/ → Research, Multiple.
 function trailFor(pathname, names) {
   const parts = pathname.split('/').filter(Boolean);
   const trail = [];
@@ -550,7 +551,7 @@ ${section('Newsroom', [
     entry('RSS feed', `${SITE}/newsroom/feed.xml`, ''),
   ])}
 ${section('Online', [
-    entry('Meridian', 'https://meridian.reachpointcapital.com/', ''),
+    entry('Multiple', 'https://meridian.reachpointcapital.com/', ''),
     entry('Tranche_', `${SITE}/tranche/`, ''),
     entry('Reach Point Lab', 'https://reachpointlab.com/', ''),
   ])}

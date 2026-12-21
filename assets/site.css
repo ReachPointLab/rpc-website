@@ -572,7 +572,7 @@ body:not(.page-index){background:radial-gradient(ellipse 65% 760px at 91% 125px,
 #range-label:before{content:"";display:inline-block;width:18px;border-top:1px dashed #b3c9ed;vertical-align:middle;margin-right:8px}
 
 /* Shared navigation */
-/* Portfolio menu: Meridian and Tranche_ are two separate rows under Research, each with its page and a ↗ link to the tool. */
+/* Portfolio menu: Multiple and Tranche_ are two separate rows under Research, each with its page and a ↗ link to the tool. */
 #portfolio-links>a:first-child{padding-bottom:12px}
 #portfolio-links .platforms{margin:0 0 10px 2px;padding-left:16px;border-left:1px solid #aacdff40}
 #portfolio-links .platform{display:flex;align-items:stretch;border-top:1px solid var(--line)}

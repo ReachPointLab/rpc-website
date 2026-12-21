@@ -2,7 +2,7 @@
 title: Terms of Use
 link: Terms
 order: 3
-updated: December 1, 2026
+updated: December 21, 2026
 summary: The terms for using reachpointcapital.com, Tranche_ and the Reach Point Research pages.
 ---
 
@@ -51,7 +51,7 @@ Tranche_ and the rest of the website are provided without any promise that they 
 
 ## Other sites
 
-The website links to other sites, including Reach Point Lab and Meridian. We are not responsible for sites we do not control, and their own terms and privacy notices apply there.
+The website links to other sites, including Reach Point Lab and Multiple (formerly Meridian). We are not responsible for sites we do not control, and their own terms and privacy notices apply there.
 
 ## Governing law
 
