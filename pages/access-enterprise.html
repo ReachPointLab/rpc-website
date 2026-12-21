@@ -23,7 +23,7 @@ updated: 2026-12-20
  <section class="access-card access-narrow" aria-labelledby="ask"><h2 id="ask">Your request</h2>
  <div data-panel="signin" hidden><p class="note">Sign in, or create an account and confirm its email address, then come back to this page.</p><div class="actions"><a class="btn" data-signin-link href="/access/">Sign in</a><a class="btn quiet" href="/access/register/">Create an account</a></div></div>
  <div data-panel="status" hidden><p class="note" data-f="status-text"></p><div class="actions" data-f="status-actions"></div></div>
- <form data-form="enterprise" novalidate hidden>
+ <form method="post" data-form="enterprise" novalidate hidden>
  <div class="field"><label for="company">Company or firm</label><input id="company" name="company" type="text" maxlength="120" autocomplete="organization" required></div>
  <div class="field"><label for="role">Your role</label><input id="role" name="role" type="text" maxlength="80" autocomplete="organization-title" required></div>
  <div class="field"><label for="useCase">What would you use it for?</label><textarea id="useCase" name="useCase" maxlength="600" required></textarea></div>

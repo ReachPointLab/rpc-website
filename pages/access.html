@@ -18,7 +18,7 @@ updated: 2026-12-20
  <div class="access-cards">
  <section class="access-card" aria-labelledby="individual"><span class="meta">For one person</span><h2 id="individual">Individual</h2>
  <div data-panel="signin" class="access-narrow">
- <form data-form="login" novalidate>
+ <form method="post" data-form="login" novalidate>
  <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="username" required></div>
  <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
  <div class="actions"><button class="btn" type="submit">Sign in</button></div>
@@ -27,7 +27,7 @@ updated: 2026-12-20
  <div data-google hidden><div class="divider">or</div><p><a class="btn quiet" data-google-link href="/tranche/api/auth/google/start?return=%2F">Continue with Google</a></p></div>
  </div>
  <div data-panel="code" class="access-narrow" hidden>
- <form data-form="login2fa" novalidate>
+ <form method="post" data-form="login2fa" novalidate>
  <div class="field"><label for="code">Code from your authenticator app</label><input id="code" name="code" type="text" autocomplete="one-time-code" inputmode="text" spellcheck="false" autocapitalize="characters" required><span class="hint">Six digits. Lost your phone? Enter one of your recovery codes instead; each works once.</span></div>
  <div class="actions"><button class="btn" type="submit">Verify and sign in</button><button class="btn quiet" type="button" data-restart>Start over</button></div>
  </form>

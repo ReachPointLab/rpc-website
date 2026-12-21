@@ -235,7 +235,10 @@ function register() {
 
 // ---------------------------------------------------------------- confirm an email address (/access/verify/)
 function verify() {
-  if (!token) return show('missing', true);
+  if (!token) {
+    show('missing', true);
+    return say('err', 'This link is incomplete.');
+  }
   show('ready', true);
   onClick('[data-confirm]', async () => {
     const r = await call('POST', '/auth/verify-email', { token });

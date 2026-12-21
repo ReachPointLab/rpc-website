@@ -25,7 +25,7 @@ updated: 2026-12-20
  <section class="acct-section" aria-labelledby="h-2fa"><h2 id="h-2fa">Two-step sign-in</h2>
  <p class="note" data-f="mfa-text"></p>
  <div data-panel="mfa-off" hidden>
- <form data-form="mfa-start" class="access-narrow" novalidate>
+ <form method="post" data-form="mfa-start" class="access-narrow" novalidate>
  <div class="field"><label for="mfa-pw">Your password</label><input id="mfa-pw" name="password" type="password" autocomplete="current-password" required></div>
  <div class="actions"><button class="btn" type="submit">Set up two-step sign-in</button></div>
  </form>
@@ -33,7 +33,7 @@ updated: 2026-12-20
  <ol class="steps"><li>In an authenticator app (any app that makes six-digit codes), add an account by entering this key.</li><li>Type the six-digit code the app shows now.</li></ol>
  <p class="label">Key</p><p class="secret" data-f="mfa-secret"></p>
  <p class="hint">Or open this address on the phone that has the app: <span class="uri" data-f="mfa-uri"></span></p>
- <form data-form="mfa-enable" novalidate>
+ <form method="post" data-form="mfa-enable" novalidate>
  <div class="field"><label for="mfa-code">Code from the app</label><input id="mfa-code" name="code" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9 ]*" maxlength="9" required></div>
  <div class="actions"><button class="btn" type="submit">Turn on</button></div>
  </form>
@@ -45,13 +45,13 @@ updated: 2026-12-20
  <ul class="codes" data-f="codes"></ul>
  <div class="actions"><button class="btn quiet" type="button" data-copy-codes>Copy the codes</button><button class="btn" type="button" data-codes-done>I have saved them</button></div>
  </div>
- <form data-form="mfa-codes" class="access-narrow" novalidate>
+ <form method="post" data-form="mfa-codes" class="access-narrow" novalidate>
  <p class="label">New recovery codes</p><p class="hint">Making new codes cancels the old ones. Enter your password and a current code.</p>
  <div class="field"><label for="rc-pw">Your password</label><input id="rc-pw" name="password" type="password" autocomplete="current-password" required></div>
  <div class="field"><label for="rc-code">Code from the app</label><input id="rc-code" name="code" type="text" autocomplete="one-time-code" required></div>
  <div class="actions"><button class="btn quiet" type="submit">Make new recovery codes</button></div>
  </form>
- <form data-form="mfa-off" class="access-narrow" novalidate data-individual-only>
+ <form method="post" data-form="mfa-off" class="access-narrow" novalidate data-individual-only>
  <p class="label">Turn off</p>
  <div class="field"><label for="off-pw">Your password</label><input id="off-pw" name="password" type="password" autocomplete="current-password" required></div>
  <div class="field"><label for="off-code">Code from the app (or a recovery code)</label><input id="off-code" name="code" type="text" autocomplete="one-time-code" required></div>
@@ -62,7 +62,7 @@ updated: 2026-12-20
 
  <section class="acct-section" aria-labelledby="h-pw"><h2 id="h-pw">Password</h2>
  <p class="note" data-panel="pw-none" hidden>This account signs in with Google and has no password. To add one, <a href="/access/forgot/">ask for a password link</a>; it is sent to the address above.</p>
- <form data-form="password" class="access-narrow" novalidate data-needs-password>
+ <form method="post" data-form="password" class="access-narrow" novalidate data-needs-password>
  <div class="field"><label for="cur-pw">Current password</label><input id="cur-pw" name="current" type="password" autocomplete="current-password" required></div>
  <div class="field"><label for="new-pw">New password</label><input id="new-pw" name="next" type="password" autocomplete="new-password" minlength="12" required><span class="hint">At least 12 characters.</span></div>
  <div class="field"><label for="new-pw2">New password again</label><input id="new-pw2" name="next2" type="password" autocomplete="new-password" required></div>
@@ -71,7 +71,7 @@ updated: 2026-12-20
  </section>
 
  <section class="acct-section" aria-labelledby="h-em"><h2 id="h-em">Email address</h2>
- <form data-form="email" class="access-narrow" novalidate data-needs-password>
+ <form method="post" data-form="email" class="access-narrow" novalidate data-needs-password>
  <p class="hint">We send a link to the new address; the change happens when you open it, and the old address is told.</p>
  <div class="field"><label for="new-em">New email address</label><input id="new-em" name="email" type="email" autocomplete="email" required></div>
  <div class="field"><label for="em-pw">Your password</label><input id="em-pw" name="password" type="password" autocomplete="current-password" required></div>
@@ -93,7 +93,7 @@ updated: 2026-12-20
  <section class="acct-section" aria-labelledby="h-data"><h2 id="h-data">Your data</h2>
  <p class="note">Download everything we hold about this account, or delete the account and everything attached to it. Deleting cannot be undone.</p>
  <div class="actions"><a class="btn quiet" href="/tranche/api/me/export" download="reach-point-account.json">Download my data</a></div>
- <form data-form="delete" class="sub access-narrow" novalidate>
+ <form method="post" data-form="delete" class="sub access-narrow" novalidate>
  <p class="label">Delete this account</p>
  <div class="field" data-needs-password><label for="del-pw">Your password</label><input id="del-pw" name="password" type="password" autocomplete="current-password"></div>
  <div class="field" data-needs-mfa hidden><label for="del-code">Code from the app</label><input id="del-code" name="code" type="text" autocomplete="one-time-code"></div>
