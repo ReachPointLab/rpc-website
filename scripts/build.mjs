@@ -7,6 +7,7 @@
 // Zero dependencies. Flags: --samples (include `sample: true` posts), --drafts (include `draft: true` posts and legal pages).
 // Production builds use neither flag, so placeholder and draft posts never ship.
 
+import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -16,6 +17,7 @@ export const DIST = path.join(ROOT, process.env.RPC_OUT || 'dist');
 
 const SITE = 'https://reachpointcapital.com';
 const OG_IMAGE = `${SITE}/assets/og-card.jpg`; // 1200x630 link-preview card
+const ICON_FILES = ['favicon.ico', 'icon.svg', 'icon-96.png', 'apple-touch-icon.png']; // the files the tab-icon links point to
 const LOGO = `${SITE}/logo-stacked.png`;
 const ORG_ID = `${SITE}/#organization`;
 const WEBSITE_ID = `${SITE}/#website`;
@@ -167,7 +169,11 @@ async function loadPosts({ samples, drafts }) {
 async function loadParts() {
   const read = async (f) => (await fs.readFile(path.join(ROOT, 'pages', f), 'utf8')).trim();
   const [defs, header, footer] = await Promise.all([read('_defs.html'), read('_header.html'), read('_footer.html')]);
-  return { defs, header, footer };
+  // The tab-icon links carry a short fingerprint of the icon files (`?v=`). A browser that cached a missing or old icon for this
+  // site then sees a new address and fetches the current icon; the fingerprint changes by itself whenever an icon file changes.
+  const fingerprint = createHash('sha1');
+  for (const f of ICON_FILES) fingerprint.update(await fs.readFile(path.join(ROOT, f)));
+  return { defs, header, footer, iconV: fingerprint.digest('hex').slice(0, 8) };
 }
 
 async function loadPages() {
@@ -190,12 +196,12 @@ async function loadPages() {
 }
 
 // ── page shell ─────────────────────────────────────────────────────────────
-const HEAD_LINKS = `  <meta name="theme-color" content="#07111F" />
+const headLinks = (v) => `  <meta name="theme-color" content="#07111F" />
   <meta name="color-scheme" content="dark" />
-  <link rel="icon" href="/favicon.ico" sizes="32x32" />
-  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" href="/favicon.ico?v=${v}" sizes="32x32" />
+  <link rel="icon" href="/icon.svg?v=${v}" type="image/svg+xml" />
+  <link rel="icon" href="/icon-96.png?v=${v}" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=${v}" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="alternate" type="application/rss+xml" title="Reach Point Capital Newsroom" href="/newsroom/feed.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -335,7 +341,7 @@ ${article.map(([property, content]) => `  <meta property="${property}" content="
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${OG_IMAGE}" />
   <meta name="twitter:image:alt" content="Reach Point Capital — Capital. Research. Technology." />
-${HEAD_LINKS}
+${headLinks(parts.iconV)}
 ${jsonLd}</head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
 <a class="skip-link" href="#main">Skip to content</a>
