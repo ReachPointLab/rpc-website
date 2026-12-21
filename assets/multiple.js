@@ -1,4 +1,4 @@
-/* Reach Point Capital — the sample index chart on the Meridian page (illustrative snapshot, not live data). */
+/* Reach Point Capital — the sample index chart on the Multiple page (illustrative snapshot, not live data). */
 (()=>{
 'use strict';
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];

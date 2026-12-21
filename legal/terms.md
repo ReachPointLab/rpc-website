@@ -53,7 +53,7 @@ Tranche_ and the rest of the website are provided without any promise that they 
 
 ## Other sites
 
-The website links to other sites, including Reach Point Lab and Meridian. We are not responsible for sites we do not control, and their own terms and privacy notices apply there.
+The website links to other sites, including Reach Point Lab and Multiple (formerly Meridian). We are not responsible for sites we do not control, and their own terms and privacy notices apply there.
 
 ## Governing law
 
