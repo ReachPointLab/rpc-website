@@ -519,6 +519,8 @@ function sitemapXml(pages, posts, legal = []) {
   const newest = (a, b) => (a > b ? a : b);
   const urls = [
     ...pages.map((p) => ({ loc: `${SITE}${p.meta.path}`, lastmod: p.meta.path === '/' ? newest(p.meta.updated || '', latest) : p.meta.updated || '' })),
+    // Tranche_ lives under this address but is built from its own project, so it is listed by hand, with no date to guess.
+    { loc: `${SITE}/tranche/`, lastmod: '' },
     { loc: `${SITE}/newsroom/`, lastmod: latest },
     ...posts.map((p) => ({ loc: `${SITE}${p.url}`, lastmod: p.date })),
     ...legal.map((p) => ({ loc: `${SITE}${p.url}`, lastmod: p.modified })),
