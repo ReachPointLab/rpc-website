@@ -40,8 +40,10 @@ function returnTarget() {
   } catch (_) { /* not an address */ }
   return '';
 }
-/** Google brings the visitor back into the Tranche_ app only, so keep a Tranche_ route and drop everything else. */
+/** Where Google brings the visitor back: a listed sister site (Multiple) or a Tranche_ route. The server accepts nothing else. */
 function googleReturn() {
+  const t = returnTarget();
+  if (t && !PATH.test(t)) return t;
   const m = /^\/tranche\/(?:\?[^#]*)?#(\/[A-Za-z0-9._~/-]{0,150})$/.exec(rawReturn);
   return m ? m[1] : '/';
 }
@@ -146,7 +148,18 @@ function unavailable(text) {
 function hub() {
   let challenge = '';
   let unconfirmed = '';
-  const only = (name) => ['signin', 'code', 'signed-in', 'resend'].forEach((n) => show(n, n === name));
+  let done = !!user;
+  const KINDS = { individual: 'Individual', enterprise: 'Enterprise' };
+  const picked = () => (Object.hasOwn(KINDS, location.hash.slice(1)) ? location.hash.slice(1) : '');
+  const only = (name) => ['choose', 'signin', 'code', 'signed-in', 'resend'].forEach((n) => show(n, n === name));
+  /** The two choices, or the email and password for the one picked. The pick is in the address, so the Back button works. */
+  const step = () => {
+    const kind = picked();
+    only(kind ? 'signin' : 'choose');
+    if (!kind) return;
+    setText('picked', KINDS[kind]);
+    $$('[data-for]').forEach((e) => { e.hidden = e.dataset.for !== kind; });
+  };
 
   if (config.google) {
     const g = $('[data-google]');
@@ -159,7 +172,15 @@ function hub() {
     if (t) { location.replace(t); return; }
     only('signed-in');
     setTextOf('[data-signed-as]', `You are signed in as ${user.email}.`);
-  }
+  } else step();
+  window.addEventListener('hashchange', () => {
+    if (done) return;
+    challenge = '';
+    say('');
+    step();
+    const email = $('#email');
+    if (picked() && email) email.focus();
+  });
 
   onSubmit('login', async (form, v) => {
     const email = trimmed(v.email);
@@ -189,6 +210,7 @@ function hub() {
     if (r.ok) {
       if (r.data.usedRecoveryCode) {
         const left = Number(r.data.recoveryCodesLeft) || 0;
+        done = true;
         only('signed-in');
         setTextOf('[data-signed-as]', `You are signed in. You used a recovery code; ${left} ${left === 1 ? 'is' : 'are'} left. You can make new ones in your account settings.`);
         return;
@@ -196,10 +218,10 @@ function hub() {
       return finish();
     }
     say('err', failure(r));
-    if (r.data.kind === 'ChallengeExpired') { challenge = ''; only('signin'); }
+    if (r.data.kind === 'ChallengeExpired') { challenge = ''; step(); }
   });
 
-  onClick('[data-restart]', () => { challenge = ''; say(''); only('signin'); });
+  onClick('[data-restart]', () => { challenge = ''; say(''); step(); });
   onClick('[data-signout]', signOut);
   onClick('[data-resend]', async () => {
     const r = await call('POST', '/auth/resend-verification', { email: unconfirmed });
@@ -316,10 +338,8 @@ const hideCodes = () => { const l = field('codes'); if (l) l.textContent = ''; s
 
 function enterpriseText(u) {
   const status = (u.enterprise && u.enterprise.status) || 'none';
-  const a = u.allowance || {};
   if (status === 'approved') {
-    const nums = Number.isFinite(a.maxActive) && Number.isFinite(a.dailyRuns) ? ` Up to ${a.maxActive} at once and ${a.dailyRuns} requests a day${Number.isFinite(a.dailyTotal) ? ` (${a.dailyTotal} a day across all enterprise accounts)` : ''}.` : '';
-    return { text: `Approved. This account has the enterprise Tranche_ allowance.${nums}${u.twoFactor && u.twoFactor.enabled ? '' : ' Two-step sign-in is required: turn it on above.'}`, link: '' };
+    return { text: `Approved. This account has enterprise access.${u.twoFactor && u.twoFactor.enabled ? '' : ' Two-step sign-in is required: turn it on above.'}`, link: '' };
   }
   if (status === 'pending') return { text: 'Your request is waiting for review. We review requests individually and will email you.', link: '' };
   if (status === 'declined') return { text: 'Your last request was declined. You can ask again after a day.', link: 'Request again' };
@@ -494,7 +514,7 @@ async function enterprise() {
   const r = await call('GET', '/me/enterprise');
   if (!r.ok) return say('err', failure(r));
   const status = r.data.status;
-  if (status === 'approved') return showStatus('Approved. This account has the enterprise Tranche_ allowance.', [['Your account', '/access/account/', false]]);
+  if (status === 'approved') return showStatus('Approved. This account has enterprise access.', [['Your account', '/access/account/', false]]);
   if (status === 'pending') return showStatus('Your request is waiting for review. We review requests individually and will email you at ' + user.email + '.', [['Your account', '/access/account/', true]]);
   if (!user.emailVerified) return showStatus('Confirm your email address first. We sent a link to it when you created the account.', [['Your account', '/access/account/', true]]);
   if (status === 'declined') say('', 'Your last request was declined. You can ask again after a day.');
