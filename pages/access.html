@@ -7,49 +7,41 @@ class: page-access
 scripts: access
 noindex: true
 referrer: no-referrer
-updated: 2026-12-20
+updated: 2026-12-23
 ---
 <main id="main" class="inner page access" data-view="hub">
  <div class="heading"><div class="kicker"><i></i>Account</div><h1>Sign <em>in.</em></h1>
- <p class="lede">One account for Tranche_. It keeps your saved lists and the companies you have asked for in one place, and you can export or delete all of it at any time.</p></div>
+ <p class="lede">One account for Tranche_ and Multiple.</p></div>
  <noscript><p class="notice err">Signing in needs JavaScript. Please turn it on for this site.</p></noscript>
- <div class="access-body">
+ <div class="access-body access-narrow">
  <p class="notice" data-notice role="status" aria-live="polite"></p>
- <div class="access-cards">
- <section class="access-card" aria-labelledby="individual"><span class="meta">For one person</span><h2 id="individual">Individual</h2>
- <div data-panel="signin" class="access-narrow">
+ <div data-panel="choose" class="access-choose">
+ <a class="access-choice" href="#individual" data-choose="individual"><span class="name">Individual</span><span class="hint">For one person</span></a>
+ <a class="access-choice" href="#enterprise" data-choose="enterprise"><span class="name">Enterprise</span><span class="hint">For a team or a firm</span></a>
+ </div>
+ <div data-panel="signin" class="access-signin" hidden>
+ <div class="access-picked"><h2 data-f="picked">Individual</h2><a href="#" data-back>Change</a></div>
  <form method="post" data-form="login" novalidate>
  <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="username" required></div>
  <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
  <div class="actions"><button class="btn" type="submit">Sign in</button></div>
  </form>
- <div class="links"><a href="/access/forgot/">Forgot your password?</a><a href="/access/register/">Create an account</a></div>
+ <div class="links"><a href="/access/forgot/">Forgot your password?</a><a data-for="individual" href="/access/register/">Create an account</a><a data-for="enterprise" href="/access/enterprise/" hidden>Request enterprise access</a></div>
  <div data-google hidden><div class="divider">or</div><p><a class="btn quiet" data-google-link href="/tranche/api/auth/google/start?return=%2F">Continue with Google</a></p></div>
  </div>
- <div data-panel="code" class="access-narrow" hidden>
+ <div data-panel="code" hidden>
  <form method="post" data-form="login2fa" novalidate>
  <div class="field"><label for="code">Code from your authenticator app</label><input id="code" name="code" type="text" autocomplete="one-time-code" inputmode="text" spellcheck="false" autocapitalize="characters" required><span class="hint">Six digits. Lost your phone? Enter one of your recovery codes instead; each works once.</span></div>
  <div class="actions"><button class="btn" type="submit">Verify and sign in</button><button class="btn quiet" type="button" data-restart>Start over</button></div>
  </form>
  </div>
- <div data-panel="signed-in" class="access-narrow" hidden>
+ <div data-panel="signed-in" class="access-signin" hidden>
  <p class="note" data-signed-as></p>
  <div class="actions"><a class="btn" href="/access/account/">Your account</a><button class="btn quiet" type="button" data-signout>Sign out</button></div>
  </div>
- <div data-panel="resend" class="access-narrow" hidden>
+ <div data-panel="resend" class="access-signin" hidden>
  <p class="note">Did the confirmation email not arrive? Check your spam folder, or send it again.</p>
  <div class="actions"><button class="btn quiet" type="button" data-resend>Send the confirmation email again</button></div>
- </div>
- </section>
- <section class="access-card" aria-labelledby="enterprise"><span class="meta">For a team or a firm</span><h2 id="enterprise">Enterprise</h2>
- <p>Request enterprise access. We review requests individually.</p>
- <p>An approved account gets:</p>
- <ul><li>A larger Tranche_ allowance: more extraction requests a day, and more at once, than an individual account.</li>
- <li>Two-step sign-in on the account, which is required on every enterprise account.</li></ul>
- <p>That is the whole list today. If it changes, this page will say so.</p>
- <p class="hint">You need an account with a confirmed email address first.</p>
- <p><a class="btn quiet" href="/access/enterprise/">Request enterprise access</a></p>
- </section>
  </div>
  </div>
 </main>
