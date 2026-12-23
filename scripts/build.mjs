@@ -255,7 +255,7 @@ const APPLICATIONS = {
     '@type': 'WebApplication',
     name: 'Multiple',
     alternateName: 'Meridian',
-    url: 'https://meridian.reachpointcapital.com/',
+    url: 'https://multiple.reachpointcapital.com/',
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Any',
     isAccessibleForFree: true,
@@ -558,7 +558,7 @@ ${section('Newsroom', [
     entry('RSS feed', `${SITE}/newsroom/feed.xml`, ''),
   ])}
 ${section('Online', [
-    entry('Multiple', 'https://meridian.reachpointcapital.com/', ''),
+    entry('Multiple', 'https://multiple.reachpointcapital.com/', ''),
     entry('Tranche_', `${SITE}/tranche/`, ''),
     entry('Reach Point Lab', 'https://reachpointlab.com/', ''),
   ])}

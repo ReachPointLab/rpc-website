@@ -6,7 +6,7 @@ updated: December 21, 2026
 summary: What reachpointcapital.com and Tranche_ collect about visitors, why, and who handles it.
 ---
 
-This notice explains what information Reach Point Capital LLC ("Reach Point Capital", "we"), of Westport, Connecticut, collects when you visit reachpointcapital.com, including the newsroom and the Tranche_ tool at reachpointcapital.com/tranche/, how we use it, and who else handles it. It is written in plain English on purpose, for visitors in the United States. It also covers the Reach Point account that you can use on Multiple, formerly Meridian (meridian.reachpointcapital.com), as well as Tranche_, but not anything else Multiple does. It does not cover other sites we link to, including Reach Point Lab; check what each of those says.
+This notice explains what information Reach Point Capital LLC ("Reach Point Capital", "we"), of Westport, Connecticut, collects when you visit reachpointcapital.com, including the newsroom and the Tranche_ tool at reachpointcapital.com/tranche/, how we use it, and who else handles it. It is written in plain English on purpose, for visitors in the United States. It also covers the Reach Point account that you can use on Multiple, formerly Meridian (multiple.reachpointcapital.com), as well as Tranche_, but not anything else Multiple does. It does not cover other sites we link to, including Reach Point Lab; check what each of those says.
 
 ## The short version
 
