@@ -182,7 +182,7 @@ function hub() {
     if (picked() && email) email.focus();
   });
 
-  onSubmit('login',async (form, v) => {
+  onSubmit('login', async (form, v) => {
     const email = trimmed(v.email);
     if (!email || !v.password) return say('err', 'Enter your email address and password.');
     say('');
